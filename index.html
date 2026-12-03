@@ -76,7 +76,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .feat .ico svg{width:30px;height:30px}
 .feat p{color:var(--muted);margin:0;font-size:16px}
 /* programmes */
-.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:34px}
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:34px}
+.aft{margin-top:28px;background:var(--deep);color:#f5f0d6;border-radius:28px;padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 40px;align-items:center}
+.aft h3{font-size:clamp(24px,3vw,32px);color:#fff;margin:0 0 8px}
+.aft p{color:#e6e2f5;margin:0}
+.aft .kicker{color:#f3b3b0}
+.aft ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.aft li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+@media(max-width:760px){.aft{grid-template-columns:minmax(0,1fr)}}
 .prog{background:var(--card);border-radius:28px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
 .prog .top{padding:22px 24px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .prog .age{font-weight:900;font-size:15px;background:var(--card);border-radius:999px;padding:4px 12px;white-space:nowrap}
@@ -158,9 +165,9 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
     <a class="btn ghost" href="#programmes" data-t="ctaProg">See our programmes</a>
    </div>
    <ul class="facts">
-    <li data-t="fact1">Ages 2 to 6</li>
-    <li data-t="fact2">Trilingual classes</li>
-    <li data-t="fact3">Small class sizes</li>
+    <li data-t="fact1">Kindergarten, age 3–6</li>
+    <li data-t="fact2">After-school care, Primary 1–6</li>
+    <li data-t="fact3">Trilingual classes</li>
    </ul>
   </div>
   <svg class="scene" viewBox="0 30 600 470" role="img" aria-label="Illustration: a little schoolhouse with a heart window under a rainbow">
@@ -217,9 +224,10 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
  <div class="wrap">
   <div class="kicker" data-t="progKicker">Programmes</div>
   <h2 data-t="progTitle">A class for every stage</h2>
-  <p class="lead" data-t="progLead">Each class follows the national preschool curriculum, taught through stories, songs, hands-on activities and outdoor play.</p>
+  <p class="lead" data-t="progLead">Our kindergarten classes follow the national preschool curriculum, taught through stories, songs, hands-on activities and outdoor play.</p>
   <div class="progs" id="progs"></div>
   <div class="opts" id="opts"></div>
+  <div class="aft"><div><div class="kicker" data-t="aftKicker">After-school care</div><h3 data-t="aftTitle">Primary 1 to 6</h3><p data-t="aftLead"></p></div><ul id="aft"></ul></div>
   <p class="note" data-t="sampleNote">Sample text — to be replaced with Lovely House's own details.</p>
  </div>
 </section>
@@ -286,11 +294,11 @@ const T = {
 en:{navAbout:'About us',navProg:'Programmes',navDay:'A day with us',navCampus:'Campus',navContact:'Contact',
  heroKicker:'Kindergarten in Penang',heroTitle:'A warm home where <span>little hearts</span> grow',
  heroLead:'At Lovely House, every child is known by name, cared for with patience, and encouraged to learn through play — in English, Bahasa Melayu and Mandarin.',
- ctaVisit:'Book a school visit',ctaProg:'See our programmes',fact1:'Ages 2 to 6',fact2:'Trilingual classes',fact3:'Small class sizes',
+ ctaVisit:'Book a school visit',ctaProg:'See our programmes',fact1:'Kindergarten, age 3–6',fact2:'After-school care, Primary 1–6',fact3:'Trilingual classes',
  aboutKicker:'Why Lovely House',aboutTitle:'Love first, learning always',
  aboutLead:'Our name in Chinese, 温爱, means "warm love". It is how we care for every child, and the starting point for everything they learn with us.',
  sampleNote:'Sample text — to be replaced with Lovely House\'s own details.',
- progKicker:'Programmes',progTitle:'A class for every stage',progLead:'Each class follows the national preschool curriculum, taught through stories, songs, hands-on activities and outdoor play.',
+ progKicker:'Programmes',progTitle:'A class for every stage',progLead:'Our kindergarten classes follow the national preschool curriculum, taught through stories, songs, hands-on activities and outdoor play.',
  dayKicker:'A day with us',dayTitle:'Calm routines, happy days',dayLead:'Young children feel safe when they know what comes next. Here is what a typical full day looks like.',
  campusKicker:'Our campus',campusTitle:'Bright, safe spaces to explore',campusLead:'Photos of our classrooms and play areas are coming soon.',
  contactKicker:'Contact us',contactTitle:'We\'d love to meet you',lAddr:'Address',lPhone:'Phone',lEmail:'Email',lHours:'Hours',tbc:'To be added',
@@ -299,20 +307,23 @@ en:{navAbout:'About us',navProg:'Programmes',navDay:'A day with us',navCampus:'C
   ['Small, caring classes','Fewer children per teacher means more attention, more patience and more smiles.'],
   ['Learning through play','Stories, music, art and hands-on activities build curiosity and confidence.'],
   ['Safe and healthy','A clean, secure campus with nutritious meals and a calm daily routine.']],
- progs:[['Playgroup','Age 2–3',['First steps away from home, gently','Songs, sensory play and simple words','Toilet training and self-help skills']],
-  ['Nursery','Age 4',['Early reading and counting','Speaking in three languages','Making friends and sharing']],
-  ['Kindergarten','Age 5–6',['Reading, writing and maths readiness','Projects, science and creativity','Ready and confident for Primary 1']]],
- opts:['Half day','Full day','After-school care'],
+ progs:[['Nursery','Age 3',['Gentle first days at school','Songs, stories and sensory play','Self-help skills and making friends']],
+  ['K1','Age 4',['Early reading and phonics','Counting and number play','Speaking in three languages']],
+  ['K2','Age 5',['Reading and writing simple sentences','Maths, science and projects','Confidence to share and present']],
+  ['K3','Age 6',['Reading, writing and maths readiness','Good habits for independent work','Ready and confident for Primary 1']]],
+ opts:['Half day','Full day'],
+ aftKicker:'After-school care',aftTitle:'Primary 1 to 6',aftLead:'A safe, caring place after school, where homework gets done and children are looked after until parents arrive.',
+ aft:['Pick-up from school','Lunch and rest','Homework guidance','Revision and exam preparation','Cared for until home time'],
  sched:[['7:30','Arrival and free play'],['8:30','Morning circle and songs'],['9:00','Language and literacy'],['10:00','Healthy snack'],['10:30','Outdoor play'],['11:15','Maths, art or music'],['12:00','Lunch'],['12:45','Nap and quiet time'],['15:00','Tea break and storytime'],['15:30','Activity clubs and play'],['17:00','Home time']],
  gal:['Classrooms','Reading corner','Play area','Art and craft','Dining area','Nap room']},
 ms:{navAbout:'Tentang kami',navProg:'Program',navDay:'Sehari bersama kami',navCampus:'Kampus',navContact:'Hubungi',
  heroKicker:'Tadika di Pulau Pinang',heroTitle:'Rumah yang hangat untuk <span>si kecil</span> membesar',
  heroLead:'Di Lovely House, setiap kanak-kanak dikenali dengan nama, dijaga dengan penuh sabar, dan digalakkan belajar melalui bermain — dalam Bahasa Inggeris, Bahasa Melayu dan Mandarin.',
- ctaVisit:'Tempah lawatan sekolah',ctaProg:'Lihat program kami',fact1:'Umur 2 hingga 6 tahun',fact2:'Kelas tiga bahasa',fact3:'Kelas kecil',
+ ctaVisit:'Tempah lawatan sekolah',ctaProg:'Lihat program kami',fact1:'Tadika, umur 3–6',fact2:'Jagaan selepas sekolah, Tahun 1–6',fact3:'Kelas tiga bahasa',
  aboutKicker:'Mengapa Lovely House',aboutTitle:'Kasih sayang dahulu, pembelajaran sentiasa',
  aboutLead:'Nama Cina kami, 温爱, bermaksud "kasih sayang yang hangat". Begitulah cara kami menjaga setiap kanak-kanak, dan dari situlah bermulanya segala yang mereka pelajari bersama kami.',
  sampleNote:'Teks contoh — akan diganti dengan maklumat sebenar Lovely House.',
- progKicker:'Program',progTitle:'Kelas untuk setiap peringkat',progLead:'Setiap kelas mengikut Kurikulum Standard Prasekolah Kebangsaan, diajar melalui cerita, lagu, aktiviti amali dan permainan luar.',
+ progKicker:'Program',progTitle:'Kelas untuk setiap peringkat',progLead:'Kelas tadika kami mengikut Kurikulum Standard Prasekolah Kebangsaan, diajar melalui cerita, lagu, aktiviti amali dan permainan luar.',
  dayKicker:'Sehari bersama kami',dayTitle:'Rutin yang tenang, hari yang ceria',dayLead:'Kanak-kanak berasa selamat apabila mereka tahu apa yang akan berlaku seterusnya. Inilah contoh hari penuh di sekolah kami.',
  campusKicker:'Kampus kami',campusTitle:'Ruang yang ceria dan selamat untuk meneroka',campusLead:'Gambar bilik darjah dan kawasan permainan kami akan dikongsi tidak lama lagi.',
  contactKicker:'Hubungi kami',contactTitle:'Kami ingin berjumpa anda',lAddr:'Alamat',lPhone:'Telefon',lEmail:'E-mel',lHours:'Waktu operasi',tbc:'Akan ditambah',
@@ -321,20 +332,23 @@ ms:{navAbout:'Tentang kami',navProg:'Program',navDay:'Sehari bersama kami',navCa
   ['Kelas kecil yang penyayang','Bilangan murid yang kecil bagi setiap guru bermakna lebih perhatian, lebih kesabaran dan lebih senyuman.'],
   ['Belajar melalui bermain','Cerita, muzik, seni dan aktiviti amali membina rasa ingin tahu dan keyakinan diri.'],
   ['Selamat dan sihat','Kampus yang bersih dan selamat, makanan berkhasiat dan rutin harian yang tenang.']],
- progs:[['Playgroup','Umur 2–3',['Langkah pertama berjauhan dari rumah, dengan lembut','Lagu, permainan deria dan perkataan mudah','Latihan tandas dan kemahiran urus diri']],
-  ['Nursery','Umur 4',['Asas membaca dan mengira','Bertutur dalam tiga bahasa','Berkawan dan berkongsi']],
-  ['Tadika','Umur 5–6',['Persediaan membaca, menulis dan matematik','Projek, sains dan kreativiti','Bersedia dan yakin ke Tahun 1']]],
- opts:['Separuh hari','Sehari penuh','Jagaan selepas sekolah'],
+ progs:[['Nursery','Umur 3',['Hari pertama ke sekolah dengan lembut','Lagu, cerita dan permainan deria','Kemahiran urus diri dan berkawan']],
+  ['K1','Umur 4',['Asas membaca dan fonik','Mengira dan bermain nombor','Bertutur dalam tiga bahasa']],
+  ['K2','Umur 5',['Membaca dan menulis ayat mudah','Matematik, sains dan projek','Yakin berkongsi dan membentang']],
+  ['K3','Umur 6',['Persediaan membaca, menulis dan matematik','Tabiat baik untuk belajar berdikari','Bersedia dan yakin ke Tahun 1']]],
+ opts:['Separuh hari','Sehari penuh'],
+ aftKicker:'Pusat jagaan selepas sekolah',aftTitle:'Tahun 1 hingga 6',aftLead:'Tempat yang selamat dan penyayang selepas waktu sekolah, di mana kerja rumah disiapkan dan anak dijaga sehingga ibu bapa tiba.',
+ aft:['Ambil dari sekolah','Makan tengah hari dan rehat','Bimbingan kerja rumah','Ulang kaji dan persediaan peperiksaan','Dijaga sehingga waktu pulang'],
  sched:[['7:30','Ketibaan dan main bebas'],['8:30','Bulatan pagi dan nyanyian'],['9:00','Bahasa dan literasi'],['10:00','Snek sihat'],['10:30','Permainan luar'],['11:15','Matematik, seni atau muzik'],['12:00','Makan tengah hari'],['12:45','Tidur dan masa tenang'],['15:00','Minum petang dan bercerita'],['15:30','Kelab aktiviti dan bermain'],['17:00','Pulang ke rumah']],
  gal:['Bilik darjah','Sudut bacaan','Kawasan permainan','Seni dan kraf','Ruang makan','Bilik tidur']},
 zh:{navAbout:'关于我们',navProg:'课程',navDay:'一天的生活',navCampus:'校园环境',navContact:'联系我们',
  heroKicker:'槟城幼儿园',heroTitle:'让<span>小小心灵</span>温暖成长的家',
  heroLead:'在温爱幼儿园，老师叫得出每个孩子的名字，用耐心陪伴他们，鼓励他们在游戏中学习——用英文、马来文和华文。',
- ctaVisit:'预约参观学校',ctaProg:'了解我们的课程',fact1:'2 至 6 岁',fact2:'三语教学',fact3:'小班制',
+ ctaVisit:'预约参观学校',ctaProg:'了解我们的课程',fact1:'幼儿园 3–6 岁',fact2:'安亲班 一至六年级',fact3:'三语教学',
  aboutKicker:'为什么选择温爱',aboutTitle:'以爱为先，学习不停',
  aboutLead:'"温爱"代表温暖的爱。这是我们照顾每个孩子的方式，也是孩子在这里学习的起点。',
  sampleNote:'示范文字——之后会换成温爱幼儿园的真实资料。',
- progKicker:'课程',progTitle:'每个阶段，都有适合的班级',progLead:'各班级依照国家学前教育课程标准，通过故事、儿歌、动手活动和户外游戏来教学。',
+ progKicker:'课程',progTitle:'每个阶段，都有适合的班级',progLead:'幼儿园各班级依照国家学前教育课程标准，通过故事、儿歌、动手活动和户外游戏来教学。',
  dayKicker:'一天的生活',dayTitle:'规律作息，快乐每一天',dayLead:'孩子知道接下来要做什么，就会觉得安心。这是全日班典型的一天。',
  campusKicker:'校园环境',campusTitle:'明亮、安全的探索空间',campusLead:'课室和游乐区的照片即将上传。',
  contactKicker:'联系我们',contactTitle:'期待与您见面',lAddr:'地址',lPhone:'电话',lEmail:'电邮',lHours:'上课时间',tbc:'待补充',
@@ -343,10 +357,13 @@ zh:{navAbout:'关于我们',navProg:'课程',navDay:'一天的生活',navCampus:
   ['小班制，用心照顾','每位老师照顾的孩子更少，就有更多关注、更多耐心、更多笑容。'],
   ['在游戏中学习','故事、音乐、美术和动手活动，培养好奇心和自信心。'],
   ['安全又健康','干净安全的校园、营养均衡的餐点，以及稳定的日常作息。']],
- progs:[['幼幼班 Playgroup','2–3 岁',['温和地迈出离开家的第一步','儿歌、感官游戏和简单词语','如厕训练和生活自理']],
-  ['小班 Nursery','4 岁',['阅读和数数的启蒙','用三种语言表达自己','学习交朋友和分享']],
-  ['大班 Kindergarten','5–6 岁',['读、写、数学的入学准备','专题、科学和创意活动','自信地升上一年级']]],
- opts:['半日班','全日班','课后托管'],
+ progs:[['Nursery','3 岁',['温和地开始上学的第一步','儿歌、故事和感官游戏','生活自理，学习交朋友']],
+  ['K1','4 岁',['阅读和拼音启蒙','数数和数字游戏','用三种语言表达自己']],
+  ['K2','5 岁',['读写简单句子','数学、科学和专题活动','自信地分享和表达']],
+  ['K3','6 岁',['读、写、数学的入学准备','培养独立学习的好习惯','自信地升上一年级']]],
+ opts:['半日班','全日班'],
+ aftKicker:'安亲班',aftTitle:'一年级至六年级',aftLead:'放学后安全、温暖的去处：孩子在这里完成功课，有老师照顾，直到家长来接。',
+ aft:['学校接送','午餐和休息','功课辅导','温习和考试准备','照顾到家长来接'],
  sched:[['7:30','到校、自由游戏'],['8:30','早晨圈圈时间、唱歌'],['9:00','语文与识字'],['10:00','健康点心'],['10:30','户外游戏'],['11:15','数学、美术或音乐'],['12:00','午餐'],['12:45','午睡、安静时间'],['15:00','下午茶、故事时间'],['15:30','兴趣活动、游戏'],['17:00','放学回家']],
  gal:['课室','阅读角','游乐区','美术手工','用餐区','午睡室']}
 };
@@ -357,7 +374,7 @@ const ICONS = [
  ['#cbe2d1','<circle cx="8" cy="8" r="3" fill="#4f4c69"/><circle cx="16" cy="9" r="2.5" fill="#c76f6c"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5Z" fill="#4f4c69"/><path d="M12 19c.3-2.6 2-4 4-4s3.8 1.4 4 4Z" fill="#c76f6c"/>'],
  ['#f6d9d6','<rect x="4" y="4" width="7" height="7" rx="2" fill="#f9c713"/><circle cx="16.5" cy="7.5" r="3.5" fill="#c76f6c"/><path d="M4 20l3.5-6 3.5 6Z" fill="#4f4c69"/><rect x="13" y="13" width="7" height="7" rx="3.5" fill="#9fc8ae"/>'],
  ['#e7e4f3','<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z" fill="#4f4c69"/><path d="M12 9.5c-.8-2-4-1.6-4 .7 0 2 2.4 3.4 4 4.8 1.6-1.4 4-2.8 4-4.8 0-2.3-3.2-2.7-4-.7Z" fill="#c76f6c"/>']];
-const PROG_COL = ['#faf2ad','#f6d9d6','#cbe2d1'];
+const PROG_COL = ['#faf2ad','#f6d9d6','#cbe2d1','#e7e4f3'];
 const GAL = [['#faf2ad','#c76f6c'],['#cbe2d1','#4f4c69'],['#f6d9d6','#f9c713'],['#e7e4f3','#c76f6c'],['#fdf0d8','#9fc8ae'],['#cbe2d1','#c76f6c']];
 
 const $ = s => document.querySelector(s);
@@ -377,6 +394,7 @@ function render(lang){
  });
  $('#feats').innerHTML = t.feats.map((f,i) => `<div class="feat"><div class="ico" style="background:${ICONS[i][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i][1]}</svg></div><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join('');
  $('#progs').innerHTML = t.progs.map((p,i) => `<div class="prog"><div class="top" style="background:${PROG_COL[i]};color:#2f2c45"><h3 style="margin:0">${esc(p[0])}</h3><span class="age" style="background:#fff">${esc(p[1])}</span></div><div class="body"><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
+ $('#aft').innerHTML = t.aft.map(o => `<li>${esc(o)}</li>`).join('');
  $('#opts').innerHTML = t.opts.map(o => `<span>${esc(o)}</span>`).join('');
  $('#sched').innerHTML = t.sched.map(s => `<li><time>${esc(s[0])}</time><span>${esc(s[1])}</span></li>`).join('');
  $('#gal').innerHTML = t.gal.map((g,i) => `<div class="ph" style="background:${GAL[i][0]}"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="128" cy="26" r="12" fill="${GAL[i][1]}" opacity=".55"/><path d="M0 92 46 52l30 26 22-16 62 46v12H0Z" fill="${GAL[i][1]}" opacity=".35"/><path d="M0 104l40-24 40 22 30-14 50 24v8H0Z" fill="${GAL[i][1]}" opacity=".5"/></svg><b>${esc(g)}</b></div>`).join('');
