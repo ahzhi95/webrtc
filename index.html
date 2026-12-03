@@ -14,14 +14,19 @@
 VOICE: calm, assured, gracious — a school that earns a parent's trust at first glance.
 IDEA: the logo's embrace — a large hand holding a small one — as arched windows and soft rings.
 PICTURE: arched frames (hero, principal, campus) that hold the logo now and real photos later.
-COLOUR and TYPE: deep slate from the logo leads, white ground, rose accent, mint and blush tints; Fraunces + Nunito Sans, Noto Serif/Sans SC.
+COLOUR and TYPE: Lovely House uniform purple leads (#7E6CC9, deep #5A3EA6 to #35206F), lavender tints; logo rose, butter cream and mint as small accents; Fraunces + Nunito Sans, Noto Serif/Sans SC.
 LAYOUT: hero, credentials, about + principal, programmes, after-school, campus, admissions, FAQ, contact, footer.
 */
 :root{color-scheme:light dark;
---slate:#4f4c69;--rose:#b5595a;--rose-l:#c76f6c;--cream:#faf2ad;--mint:#cbe2d1;--gold:#f9c713;
---bg:light-dark(#ffffff,#1d1c2e);--ink:light-dark(#2b2940,#f3efe2);--muted:light-dark(#5f5c76,#c4c0d8);
---line:light-dark(#e7e4ee,#34324d);--card:light-dark(#ffffff,#26253b);
---tint-mint:light-dark(#eef5f0,#1f2b27);--tint-blush:light-dark(#f9efed,#2a2234);--deep:light-dark(#4f4c69,#16152a)}
+/* Lovely House brand purple (uniform + app) */
+--brand:#7E6CC9;--brand-l:#A396DD;--brand-d:#5A3EA6;--deepest:#35206F;--slate:#4B2E91;
+--accent:light-dark(#5A3EA6,#c9bff0);
+/* logo accents, used sparingly */
+--logo-rose:#c76f6c;--cream:#faf2ad;--mint:#cbe2d1;--gold:#f9c713;
+--bg:light-dark(#ffffff,#15112a);--ink:light-dark(#1F1B2E,#f1eefa);--muted:light-dark(#6B7280,#b9b3cf);
+--line:light-dark(#E8E4F6,#332a55);--card:light-dark(#ffffff,#1f1938);
+--tint-mint:light-dark(#F5F3FA,#1d1736);--tint-soft:light-dark(#ECE8F7,#261e45);--tint-blush:light-dark(#f9efed,#2a1f34);
+--deep:linear-gradient(140deg,#5A3EA6 0%,#35206F 100%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -33,8 +38,8 @@ h1{font-size:clamp(38px,5.2vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-
 p{margin:0 0 1em}a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto}
 .band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
-.mintb{background:var(--tint-mint)}.blush{background:var(--tint-blush)}
-.kicker{color:var(--rose-l);font-weight:700;font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.mintb{background:var(--tint-mint)}.blush{background:var(--tint-soft)}
+.kicker{color:var(--accent);font-weight:700;font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .kicker::before{content:"";width:26px;height:2px;background:currentColor;flex:none}
 .lead{font-size:19px;color:var(--muted);max-width:640px}
 .note{font-size:13px;color:var(--muted);margin-top:20px}
@@ -58,28 +63,28 @@ nav a:hover{color:var(--ink);background:var(--tint-mint)}
 /* hero */
 .hero{background:var(--deep);color:#f6f2e6;padding:clamp(48px,7vw,104px) max(5vw,18px);min-height:min(calc(100vh - 76px),820px);display:flex;align-items:center;position:relative;overflow:hidden}
 .hero .wrap{width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative}
-.hero h1{color:#fff}.hero h1 em{font-style:italic;color:#f2b9b6}
+.hero h1{color:#fff}.hero h1 em{font-style:italic;color:var(--cream)}
 html:lang(zh-Hans) .hero h1 em{font-style:normal}
-.hero .lead{color:#dcd8ec;max-width:34em}
-.more{display:inline-flex;align-items:center;gap:10px;margin-top:30px;color:#fff;font-weight:800;text-decoration:none;padding-bottom:6px;border-bottom:2px solid #f2b9b6}
-.more i{font-style:normal;color:#f2b9b6;transition:transform .2s}.more:hover i{transform:translateX(5px)}
-.hero .kicker{color:#f2b9b6}
+.hero .lead{color:#e3ddf6;max-width:34em}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:30px;color:#fff;font-weight:800;text-decoration:none;padding-bottom:6px;border-bottom:2px solid var(--cream)}
+.more i{font-style:normal;color:var(--cream);transition:transform .2s}.more:hover i{transform:translateX(5px)}
+.hero .kicker{color:#d6cdf5}
 .creds{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
 .creds li{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:700}
 .creds svg{width:24px;height:24px;flex:none}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,background .15s}
 .btn:active{transform:scale(.97)}
-.btn.primary{background:var(--rose);color:#fff}
+.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-d)}
 .btn.primary:hover{background:#a14c4d}
 .btn.line{border:1.5px solid rgba(255,255,255,.5);color:#fff}
 .btn.line:hover{background:rgba(255,255,255,.08)}
 .btn svg{width:20px;height:20px;flex:none}
-.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--tint-blush);margin:0}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--tint-soft);margin:0}
 .arch.frame{box-shadow:0 0 0 10px rgba(250,242,173,.16),0 0 0 22px rgba(203,226,209,.10)}
-.arch .ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 10%,#fffaf0 0,#f8ecea 55%,#eadfe9 100%)}
-.arch .ph img{width:58%;height:auto;filter:drop-shadow(0 18px 24px rgba(79,76,105,.25))}
-.arch figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;font-size:13px;color:#5f5c76;text-align:center;background:linear-gradient(transparent,rgba(255,255,255,.85))}
+.arch .ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 10%,#fffdf6 0,#F5F3FA 55%,#ECE8F7 100%)}
+.arch .ph img{width:58%;height:auto;filter:drop-shadow(0 18px 24px rgba(53,32,111,.25))}
+.arch figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;font-size:13px;color:#6B7280;text-align:center;background:linear-gradient(transparent,rgba(255,255,255,.85))}
 .hero .arch{max-width:420px;justify-self:center;width:100%}
 .halo{position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 60px rgba(255,255,255,.025),0 0 0 120px rgba(255,255,255,.02)}
 /* credentials strip */
@@ -94,7 +99,7 @@ html:lang(zh-Hans) .hero h1 em{font-style:normal}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;margin-top:30px}
 .vals h3{font-size:19px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-.vals h3 i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--rose-l);box-shadow:0 0 0 4px var(--tint-blush)}
+.vals h3 i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--accent);box-shadow:0 0 0 4px var(--tint-soft)}
 .vals p{font-size:16px;color:var(--muted);margin:0}
 .principal{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:start}
 .principal .arch{aspect-ratio:3/4}
@@ -106,14 +111,14 @@ html:lang(zh-Hans) .quote{font-style:normal}
 .progs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .prog{padding:28px 24px 30px 0;border-right:1px solid var(--line)}
 .prog+.prog{padding-left:24px}.prog:last-child{border-right:0}
-.prog .age{font-size:14px;font-weight:700;color:var(--rose-l)}
+.prog .age{font-size:14px;font-weight:700;color:var(--accent)}
 .prog h3{font-size:30px;margin:4px 0 14px}
 .prog ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:16px}
 .prog li{padding:7px 0;border-top:1px dashed var(--line)}
 .sess{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .sess span{border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px;background:var(--card)}
 .aft{margin-top:56px;background:var(--deep);color:#f3efe2;border-radius:32px;padding:clamp(28px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
-.aft h2{color:#fff}.aft p{color:#dcd8ec}.aft .kicker{color:#f2b9b6}
+.aft h2{color:#fff}.aft p{color:#e3ddf6}.aft .kicker{color:#d6cdf5}
 .aft ul{list-style:none;margin:0;padding:0;align-self:center}
 .aft li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:17px}
 .aft li:last-child{border-bottom:0}
@@ -121,13 +126,13 @@ html:lang(zh-Hans) .quote{font-style:normal}
 .reg{display:inline-flex;align-items:center;gap:9px;margin-top:6px;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px 6px 8px}
 .reg svg{width:22px;height:22px;flex:none}
 .enrol{display:inline-flex;align-items:center;gap:10px;background:var(--cream);color:#3a3852;border-radius:999px;padding:8px 18px 8px 12px;font-size:15px;margin-bottom:16px}
-.enrol span{width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px rgba(181,89,90,.25)}
+.enrol span{width:10px;height:10px;border-radius:50%;background:var(--logo-rose);box-shadow:0 0 0 4px rgba(199,111,108,.25)}
 @media (prefers-reduced-motion:no-preference){.enrol span{animation:pulse 2s ease-in-out infinite}}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(181,89,90,0)}}
 .hl{margin-bottom:44px}
 .hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hls>div{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
-.hls .n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tint-blush);color:var(--rose);font-family:Fraunces,serif;font-size:19px;margin-bottom:14px}
+.hls .n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tint-soft);color:var(--brand);font-family:Fraunces,serif;font-size:19px;margin-bottom:14px}
 .hls h3{font-size:22px;margin-bottom:6px}.hls p{margin:0;color:var(--muted);font-size:16px}
 .aq{grid-column:1/-1;margin:6px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-family:Fraunces,"Noto Serif SC",serif;font-size:clamp(19px,2vw,23px);font-style:italic;color:#fdf7cf!important}
 html:lang(zh-Hans) .aq{font-style:normal}
@@ -136,42 +141,42 @@ html:lang(zh-Hans) .aq{font-style:normal}
 .cbar>div{border-bottom:0}.cbar>div:nth-child(4n){border-right:0}
 .cbar dt{font-size:14px;font-weight:700;color:var(--muted)}
 .cbar dd{margin:2px 0 0;font-size:17px;font-weight:700;overflow-wrap:anywhere}
-.cbar dd a{color:var(--ink);text-decoration:none}.cbar dd a:hover{color:var(--rose)}
+.cbar dd a{color:var(--ink);text-decoration:none}.cbar dd a:hover{color:var(--brand)}
 .cbar dd.blank{font-weight:400}
 .faq{margin-top:64px}
 .faqh{font-size:clamp(26px,3vw,34px)}
-.pick{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:14px;color:#dcd8ec}
+.pick{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:14px;color:#e3ddf6}
 .pick div{display:flex;flex-wrap:wrap;gap:8px}
 .pick a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:700}
 .pick a:hover{background:rgba(255,255,255,.18)}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:30px}
 .tabs button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 20px;min-height:44px;text-align:start;display:flex;flex-direction:column;line-height:1.2}
 .tabs button b{font-family:Fraunces,"Noto Serif SC",serif;font-weight:500;font-size:22px}
-.tabs button small{font-size:13px;font-weight:700;color:var(--rose-l)}
+.tabs button small{font-size:13px;font-weight:700;color:var(--accent)}
 .tabs button[aria-selected=true]{background:var(--slate);border-color:var(--slate);color:#fff}
-.tabs button[aria-selected=true] small{color:#f2b9b6}
+.tabs button[aria-selected=true] small{color:#d6cdf5}
 .tabp{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 48px;align-items:start}
 .tabp h3{font-size:clamp(30px,3.4vw,40px);margin:4px 0 8px}
-.tabp .age{font-weight:700;color:var(--rose-l)}
+.tabp .age{font-weight:700;color:var(--accent)}
 .tabp p{color:var(--muted);margin:0}
 .tabp ul{list-style:none;margin:0;padding:0}
 .tabp li{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
 .tabp li:last-child{border-bottom:0}
-.tabp li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--rose-l);box-shadow:0 0 0 4px var(--tint-blush)}
+.tabp li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--tint-soft)}
 @media(max-width:700px){.tabp{grid-template-columns:minmax(0,1fr)}.tabs button{flex:1 1 40%}}
 /* centres */
 .cens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .cen{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
-.cen:hover{box-shadow:0 18px 40px -24px rgba(79,76,105,.45);transform:translateY(-2px)}
-.cen::before{content:"";height:6px;background:var(--mint)}
-.cen:nth-child(2)::before{background:var(--rose-l)}.cen:nth-child(3)::before{background:var(--gold)}
+.cen:hover{box-shadow:0 18px 40px -24px rgba(53,32,111,.45);transform:translateY(-2px)}
+.cen::before{content:"";height:6px;background:var(--brand)}
+.cen:nth-child(2)::before{background:var(--brand-l)}.cen:nth-child(3)::before{background:var(--brand-d)}
 .cen .top{padding:26px 28px 0;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.cen .town{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.cen .town{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
 .cen h3{font-size:25px;line-height:1.2;margin:0}
 .cen .no{font-family:Fraunces,serif;font-size:15px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;flex:none}
 .svc{list-style:none;margin:22px 28px 0;padding:0;display:grid;gap:10px}
 .svc li{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--tint-mint)}
-.svc li.ac{background:var(--tint-blush)}
+.svc li.ac{background:var(--tint-soft)}
 .svc svg{width:22px;height:22px;flex:none;color:var(--slate)}
 .svc b{display:block;font-size:15.5px;color:var(--ink)}
 .svc small{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
@@ -179,9 +184,9 @@ html:lang(zh-Hans) .aq{font-style:normal}
 .addr svg{width:20px;height:20px;flex:none;margin-top:2px}
 .addr address{font-style:normal;color:var(--muted);font-size:15px;line-height:1.55}
 .cen .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-top:1px solid var(--line);color:var(--ink);font-weight:800;font-size:15px;text-decoration:none}
-.cen .go span{transition:transform .2s;color:var(--rose)}
+.cen .go span{transition:transform .2s;color:var(--brand)}
 .cen .go:hover{background:var(--tint-mint)}.cen .go:hover span{transform:translateX(4px)}
-.cen{scroll-margin-top:96px}.cen:target{outline:3px solid var(--rose-l);outline-offset:3px}
+.cen{scroll-margin-top:96px}.cen:target{outline:3px solid var(--accent);outline-offset:3px}
 footer .legal{grid-column:1/-1;font-size:13px;opacity:.75;line-height:1.6}
 /* campus */
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -199,7 +204,7 @@ details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:18px;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:Fraunces,serif;font-size:28px;line-height:1;color:var(--rose-l);flex:none;transition:transform .2s}
+summary::after{content:"+";font-family:Fraunces,serif;font-size:28px;line-height:1;color:var(--accent);flex:none;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);margin:0 0 22px;max-width:620px}
 /* contact */
@@ -210,7 +215,7 @@ details p{color:var(--muted);margin:0 0 22px;max-width:620px}
 .map svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
 .map p{position:relative;font-weight:700;max-width:280px;background:var(--card);padding:8px 14px;border-radius:12px}
 /* footer */
-footer{background:var(--deep);color:#dcd8ec;padding:48px max(5vw,18px) 40px;font-size:15px}
+footer{background:#2a1959;color:#e3ddf6;padding:48px max(5vw,18px) 40px;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 48px;align-items:start}
 footer .fb{display:flex;gap:14px;align-items:center}
 footer img{width:52px;height:52px}
@@ -304,8 +309,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 
 <div class="strip">
  <ul>
-  <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--mint)"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4f4c69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="t1b">KPM registered</b><span data-t="t1">Kindergartens · Ministry of Education</span></div></li>
-  <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--mint)"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4f4c69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="t2b">JKM registered</b><span data-t="t2">After-school care · Social Welfare Dept.</span></div></li>
+  <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22A565"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="t1b">KPM registered</b><span data-t="t1">Kindergartens · Ministry of Education</span></div></li>
+  <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22A565"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="t2b">JKM registered</b><span data-t="t2">After-school care · Social Welfare Dept.</span></div></li>
   <li><div><b data-t="t3b">Age 3 to Primary 6</b><span data-t="t3">Kindergarten and after-school care</span></div></li>
   <li><div><b data-t="t4b">Three centres</b><span data-t="t4">Simpang Ampat and Sungai Bakap</span></div></li>
  </ul>
@@ -347,7 +352,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
     <div class="kicker" data-t="aftKicker">After-school care</div>
     <h2 data-t="aftTitle">Primary 1 to 6</h2>
     <p data-t="aftLead"></p>
-    <div class="reg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#cbe2d1"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4f4c69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credJkmShort">Registered with JKM</span></div>
+    <div class="reg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22A565"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credJkmShort">Registered with JKM</span></div>
    </div>
    <ul id="aft"></ul>
    <p class="aq" data-t="aftQuote"></p>
@@ -402,7 +407,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
   <div>
    <div class="fb"><img src="assets/logo.png" alt=""><div><b>Lovely House</b><span style="font-family:'Noto Serif SC',serif">温爱幼儿园 · 温爱安亲班</span></div></div>
    <p style="margin:16px 0 4px" data-t="footLine"></p>
-   <p style="margin:0;font-family:Fraunces,'Noto Serif SC',serif;font-style:italic;color:#f2b9b6" data-t="footTag"></p>
+   <p style="margin:0;font-family:Fraunces,'Noto Serif SC',serif;font-style:italic;color:var(--cream)" data-t="footTag"></p>
   </div>
   <div class="legal"><span data-t="legalHead">Lovely House is the brand name of</span>: Tadika Taman Merak (200503007149 / PG0152940-K) · Tadika Merak Pintar (201103035399 / PG0277757-W) · Tadika Merak Cemerlang (201103035406 / PG0277759-U) · Pusat Jagaan Kanak-Kanak Merak (200803262962 / PG0232810-V)</div>
   <div class="copy">© <span id="yr"></span> Lovely House · www.lovelyhouse.com.my</div>
@@ -526,7 +531,7 @@ const CENTRES = [
 const ICO = {kg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
  ac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>'};
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5 7 12.1 7 12.1s7-7.1 7-12.1c0-3.9-3.1-6.9-7-6.9Z" fill="#c76f6c"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg>';
-const GAL = ['#f9efed','#eef5f0','#fbf6d6','#efedf6','#f9efed','#eef5f0'];
+const GAL = ['#FAF9FD','#F5F3FA','#FFFFFF','#F5F3FA','#FFFFFF','#FAF9FD'];
 const $ = s => document.querySelector(s);
 const waHref = (lang, centre) => {
  if (!WHATSAPP) return '#contact';
