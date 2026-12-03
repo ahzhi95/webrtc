@@ -163,8 +163,8 @@ html:lang(zh-Hans) .aq{font-style:normal}
 .cen::before{content:"";height:6px;background:var(--mint)}
 .cen:nth-child(2)::before{background:var(--rose-l)}.cen:nth-child(3)::before{background:var(--gold)}
 .cen .top{padding:26px 28px 0;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.cen .town{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
-.cen h3{font-size:25px;line-height:1.2;margin:8px 0 0}
+.cen .town{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.cen h3{font-size:25px;line-height:1.2;margin:0}
 .cen .no{font-family:Fraunces,serif;font-size:15px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;flex:none}
 .svc{list-style:none;margin:22px 28px 0;padding:0;display:grid;gap:10px}
 .svc li{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--tint-mint)}
@@ -555,7 +555,7 @@ function render(lang){
  tabs.onkeydown = e => { if (e.key!=='ArrowRight' && e.key!=='ArrowLeft') return; const n=t.progs.length; const i=(cur+(e.key==='ArrowRight'?1:n-1))%n; showTab(i); tabs.querySelectorAll('button')[i].focus(); };
  showTab(cur);
  $('#aft').innerHTML = t.aft.map(o => `<li>${TICK}<span>${esc(o)}</span></li>`).join('');
- $('#cens').innerHTML = CENTRES.map((c,i) => `<article class="cen" id="cen-${i}"><div class="top"><div><div class="town">${esc(c.town)}</div><h3>${esc(c.name)}</h3></div></div><ul class="svc">${c.kinds.map(k=>`<li class="${k}">${ICO[k]}<div><b>${esc(k==='kg'?t.sKg:t.sAc)}</b><small>${esc(k==='kg'?t.sKgD:t.sAcD)}</small></div></li>`).join('')}</ul><div class="addr">${PIN}<address>${esc(c.addr)}</address></div><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}">${esc(t.cDir)}<span aria-hidden="true">→</span></a></article>`).join('');
+ $('#cens').innerHTML = CENTRES.map((c,i) => `<article class="cen" id="cen-${i}"><div class="top"><div><h3>${esc(c.name)}</h3><div class="town">${esc(c.town)}</div></div></div><ul class="svc">${c.kinds.map(k=>`<li class="${k}">${ICO[k]}<div><b>${esc(k==='kg'?t.sKg:t.sAc)}</b><small>${esc(k==='kg'?t.sKgD:t.sAcD)}</small></div></li>`).join('')}</ul><div class="addr">${PIN}<address>${esc(c.addr)}</address></div><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}">${esc(t.cDir)}<span aria-hidden="true">→</span></a></article>`).join('');
  $('#pick').innerHTML = CENTRES.map((c,i) => `<a href="#cen-${i}">${esc(c.name)}</a>`).join('');
  $('#gal').innerHTML = t.gal.map((g,i) => `<figure><div class="arch"><div class="ph" style="background:${GAL[i]}"><img src="assets/logo.png" alt="" style="width:34%;opacity:.45;filter:none"></div></div><figcaption class="cap">${esc(g)}</figcaption></figure>`).join('');
  $('#steps').innerHTML = t.steps.map(s => `<li><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('');
