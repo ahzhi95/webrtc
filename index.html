@@ -220,7 +220,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 .wa .wa-i{width:60px;height:60px;flex:none;display:grid;place-items:center}.wa svg{width:30px;height:30px}
 .wa .wa-t{max-width:0;overflow:hidden;white-space:nowrap;font-weight:800;font-size:15px;opacity:0;transition:max-width .5s cubic-bezier(.2,.8,.2,1),opacity .3s,padding .5s;padding-right:0}
 .wa.open .wa-t,.wa:hover .wa-t,.wa:focus-visible .wa-t{max-width:260px;opacity:1;padding-right:22px}
-.wa::before{content:"";position:absolute;left:0;top:0;width:60px;height:60px;border-radius:50%;background:#25d366;z-index:-1;animation:waPulse 2.4s ease-out 1.2s 4}
+.wa::before{content:"";position:absolute;left:0;top:0;width:60px;height:60px;border-radius:50%;background:#25d366;z-index:-1;opacity:0}
+.wa.ping::before{animation:waPulse 2.4s ease-out 2}
 .wa .dot{position:absolute;top:6px;left:44px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #25d366}
 @keyframes waPulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){.wa::before{animation:none}.wa .wa-t{transition:none}}
@@ -580,12 +581,17 @@ try { const s = localStorage.getItem('lh-lang'); if (T[s]) start = s; } catch (e
 render(start);
 }
 (() => { const w = document.querySelector('.wa');
- setTimeout(() => w.classList.add('open'), 2500);
- setTimeout(() => w.classList.remove('open'), 10000);
- let shown = false; addEventListener('scroll', () => {
-  const c = document.getElementById('contact').getBoundingClientRect();
-  if (!shown && c.top < innerHeight * 0.8) { shown = true; w.classList.add('open'); setTimeout(() => w.classList.remove('open'), 6000); }
- }, {passive:true}); })();
+ const ping = () => { w.classList.remove('ping'); void w.offsetWidth; w.classList.add('ping'); };
+ const nudge = ms => { ping(); w.classList.add('open'); clearTimeout(w._c); w._c = setTimeout(() => w.classList.remove('open'), ms); };
+ setTimeout(() => nudge(7000), 2500);
+ // stay on "Visit us" 3s -> nudge, then again every 8s while still there
+ let dwell, loop;
+ new IntersectionObserver(([e]) => {
+  clearTimeout(dwell); clearInterval(loop);
+  if (e.isIntersecting) dwell = setTimeout(() => { nudge(5000); loop = setInterval(() => nudge(4000), 8000); }, 3000);
+  else { w.classList.remove('open'); }
+ }, {threshold:0.35}).observe(document.getElementById('contact'));
+})();
 </script>
 </body>
 </html>
