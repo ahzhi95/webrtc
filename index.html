@@ -16,6 +16,7 @@ VOICE: calm, assured, gracious — a school that earns a parent's trust at first
 IDEA: the logo's embrace — a large hand holding a small one — as arched windows and soft rings.
 PICTURE: arched frames (hero, principal, campus) that hold the logo now and real photos later.
 COLOUR and TYPE: Lovely House uniform purple leads (#7E6CC9, deep #5A3EA6 to #35206F), lavender tints; logo rose, butter cream and mint as small accents; Fraunces + Nunito Sans, Noto Serif/Sans SC.
+ICONS: Lucide (https://lucide.dev, ISC License, Copyright (c) Lucide Contributors). WhatsApp glyph: Simple Icons (CC0), used only to link to WhatsApp per WhatsApp brand guidelines.
 LAYOUT: hero, credentials, about + principal, programmes, after-school, campus, admissions, FAQ, contact, footer.
 */
 :root{color-scheme:light dark;
@@ -77,7 +78,7 @@ html.js .cen.rv.in:hover{transform:translateY(-3px)}
 .tabp.slide-r{animation:slideR .45s cubic-bezier(.2,.8,.2,1)}.tabp.slide-l{animation:slideL .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes slideR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes slideL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
-.totop{position:fixed;right:24px;bottom:96px;z-index:29;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand-d);font-size:20px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(53,32,111,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop svg{width:20px;height:20px}.totop{display:grid;place-items:center;position:fixed;right:24px;bottom:96px;z-index:29;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand-d);font-size:20px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(53,32,111,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 .totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:var(--tint-mint)}
 .mbar{display:none}
 @media (max-width:700px){
@@ -85,7 +86,7 @@ html.js .cen.rv.in:hover{transform:translateY(-3px)}
  .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none}
  .mbar .loc{border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
- .mbar .loc svg{width:18px;height:18px}
+ .mbar .loc svg{width:19px;height:19px;color:var(--brand)}
  .mbar .go-wa{background:#25d366;color:#fff}.mbar .go-wa svg{width:22px;height:22px}
  body{padding-bottom:76px}
  .totop{right:16px;bottom:88px;width:42px;height:42px}
@@ -98,7 +99,7 @@ html.js .cen.rv.in:hover{transform:translateY(-3px)}
 html:lang(zh-Hans) .hero h1 em{font-style:normal}
 .hero .lead{color:#e3ddf6;max-width:34em}
 .more{display:inline-flex;align-items:center;gap:10px;margin-top:30px;color:#fff;font-weight:800;text-decoration:none;padding-bottom:6px;border-bottom:2px solid var(--cream)}
-.more i{font-style:normal;color:var(--cream);transition:transform .2s}.more:hover i{transform:translateX(5px)}
+.more i svg{width:18px;height:18px;display:block}.more i{font-style:normal;color:var(--cream);transition:transform .2s}.more:hover i{transform:translateX(5px)}
 .hero .kicker{color:#d6cdf5}
 .creds{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
 .creds li{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:700}
@@ -163,14 +164,14 @@ html:lang(zh-Hans) .quote{font-style:normal}
 .hl{margin-bottom:44px}
 .hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hls>div{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
-.hls .n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tint-soft);color:var(--brand);font-family:Fraunces,serif;font-size:19px;margin-bottom:14px}
+.hls .n{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--tint-soft);color:var(--brand-d);margin-bottom:16px}.hls .n svg{width:24px;height:24px}
 .hls h3{font-size:22px;margin-bottom:6px}.hls p{margin:0;color:var(--muted);font-size:16px}
 .aq{grid-column:1/-1;margin:6px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-family:Fraunces,"Noto Serif SC",serif;font-size:clamp(19px,2vw,23px);font-style:italic;color:#fdf7cf!important}
 html:lang(zh-Hans) .aq{font-style:normal}
 .cbar{margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
 .cbar>div{padding:20px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cbar>div{border-bottom:0}.cbar>div:nth-child(4n){border-right:0}
-.cbar dt{font-size:14px;font-weight:700;color:var(--muted)}
+.cbar dt svg{width:16px;height:16px;color:var(--brand)}.cbar dt{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--muted)}
 .cbar dd{margin:2px 0 0;font-size:17px;font-weight:700;overflow-wrap:anywhere}
 .cbar dd a{color:var(--ink);text-decoration:none}.cbar dd a:hover{color:var(--brand)}
 .cbar dd.blank{font-weight:400}
@@ -208,14 +209,14 @@ html:lang(zh-Hans) .aq{font-style:normal}
 .svc{list-style:none;margin:22px 28px 0;padding:0;display:grid;gap:10px}
 .svc li{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--tint-mint)}
 .svc li.ac{background:var(--tint-soft)}
-.svc svg{width:22px;height:22px;flex:none;color:var(--slate)}
+.svc svg{width:22px;height:22px;flex:none;color:var(--brand-d)}
 .svc b{display:block;font-size:15.5px;color:var(--ink)}
 .svc small{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
 .addr{display:flex;gap:10px;align-items:flex-start;margin:0 28px;padding:20px 0 24px}
-.addr svg{width:20px;height:20px;flex:none;margin-top:2px}
+.addr svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--brand)}
 .addr address{font-style:normal;color:var(--muted);font-size:15px;line-height:1.55}
 .cen .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-top:1px solid var(--line);color:var(--ink);font-weight:800;font-size:15px;text-decoration:none}
-.cen .go span{transition:transform .2s;color:var(--brand)}
+.cen .go span svg{width:18px;height:18px;display:block}.cen .go span{transition:transform .2s;color:var(--brand)}
 .cen .go:hover{background:var(--tint-mint)}.cen .go:hover span{transform:translateX(4px)}
 .cen{scroll-margin-top:96px}.cen:target{outline:3px solid var(--accent);outline-offset:3px}
 footer .legal{grid-column:1/-1;font-size:13px;opacity:.75;line-height:1.6}
@@ -235,8 +236,8 @@ details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:18px;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:Fraunces,serif;font-size:28px;line-height:1;color:var(--accent);flex:none;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
+summary::after{content:"";width:22px;height:22px;flex:none;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(180deg)}
 details p{color:var(--muted);margin:0 0 22px;max-width:620px}
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:stretch}
@@ -332,7 +333,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
    <div class="kicker" data-t="heroKicker">Kindergarten and after-school care in Penang</div>
    <h1 data-t="heroTitle" data-html>Where little hearts are <em>held with care</em></h1>
    <p class="lead" data-t="heroLead">A trilingual kindergarten for ages 3 to 6, and after-school care for Primary 1 to 6 — taught with patience, warmth and high standards.</p>
-   <a class="more" href="#programmes"><span data-t="ctaProg">Our programmes</span> <i aria-hidden="true">→</i></a>
+   <a class="more" href="#programmes"><span data-t="ctaProg">Our programmes</span> <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i></a>
   </div>
   <figure class="arch frame"><div class="ph"><img src="assets/logo.png" alt=""></div><figcaption data-t="photoSoon">School photo coming soon</figcaption></figure>
  </div>
@@ -340,8 +341,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 
 <div class="strip">
  <ul>
-  <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22A565"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="t1b">KPM registered</b><span data-t="t1">Kindergartens · Ministry of Education</span></div></li>
-  <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22A565"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="t2b">JKM registered</b><span data-t="t2">After-school care · Social Welfare Dept.</span></div></li>
+  <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22A565"/><path d="m7.5 12.5 3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="t1b">KPM registered</b><span data-t="t1">Kindergartens · Ministry of Education</span></div></li>
+  <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22A565"/><path d="m7.5 12.5 3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b data-t="t2b">JKM registered</b><span data-t="t2">After-school care · Social Welfare Dept.</span></div></li>
   <li><div><b data-t="t3b">Age 3 to Primary 6</b><span data-t="t3">Kindergarten and after-school care</span></div></li>
   <li><div><b data-t="t4b">Three centres</b><span data-t="t4">Simpang Ampat and Sungai Bakap</span></div></li>
  </ul>
@@ -383,7 +384,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
     <div class="kicker" data-t="aftKicker">After-school care</div>
     <h2 data-t="aftTitle">Primary 1 to 6</h2>
     <p data-t="aftLead"></p>
-    <div class="reg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22A565"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credJkmShort">Registered with JKM</span></div>
+    <div class="reg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22A565"/><path d="m7.5 12.5 3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credJkmShort">Registered with JKM</span></div>
    </div>
    <ul id="aft"></ul>
    <p class="aq" data-t="aftQuote"></p>
@@ -424,10 +425,10 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
   </div>
   <div class="cens" id="cens"></div>
   <dl class="cbar">
-   <div><dt data-t="lEmail">Email</dt><dd><a href="mailto:info@lovelyhouse.com.my">info@lovelyhouse.com.my</a></dd></div>
-   <div><dt data-t="lHours">Hours</dt><dd data-t="hoursVal">Mon – Fri, 7:30 AM – 6:00 PM</dd></div>
-   <div><dt data-t="lKpm">KPM registration no.</dt><dd class="blank" data-t="tbc">To be added</dd></div>
-   <div><dt data-t="lJkm">JKM registration no.</dt><dd class="blank" data-t="tbc">To be added</dd></div>
+   <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span data-t="lEmail">Email</span></dt><dd><a href="mailto:info@lovelyhouse.com.my">info@lovelyhouse.com.my</a></dd></div>
+   <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-t="lHours">Hours</span></dt><dd data-t="hoursVal">Mon – Fri, 7:30 AM – 6:00 PM</dd></div>
+   <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span data-t="lKpm">KPM registration no.</span></dt><dd class="blank" data-t="tbc">To be added</dd></div>
+   <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span data-t="lJkm">JKM registration no.</span></dt><dd class="blank" data-t="tbc">To be added</dd></div>
   </dl>
  </div>
 </section>
@@ -445,9 +446,9 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
  </div>
 </footer>
 
-<button class="totop" type="button" aria-label="Back to top">↑</button>
-<div class="mbar"><a class="loc" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5 7 12.1 7 12.1s7-7.1 7-12.1c0-3.9-3.1-6.9-7-6.9Z" fill="#7E6CC9"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg><span data-t="mLoc">Our centres</span></a><a class="go-wa wa-link" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span data-t="waLabel">Book a school visit</span></a></div>
-<a class="wa wa-link" href="#contact" aria-label="WhatsApp"><span class="wa-i"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span><span class="wa-t" data-t="waLabel">Book a school visit</span><span class="dot" aria-hidden="true"></span></a>
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+<div class="mbar"><a class="loc" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-t="mLoc">Our centres</span></a><a class="go-wa wa-link" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span data-t="waLabel">Book a school visit</span></a></div>
+<a class="wa wa-link" href="#contact" aria-label="WhatsApp"><span class="wa-i"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span class="wa-t" data-t="waLabel">Book a school visit</span><span class="dot" aria-hidden="true"></span></a>
 
 <script>
 {
@@ -553,7 +554,7 @@ zh:{mLoc:'分校地址',t1b:'教育部注册',t1:'幼儿园（KPM）',t2b:'福�
 };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(250,242,173,.18)"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#faf2ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(250,242,173,.16)"/><path d="m7.5 12.5 3 3 6-6" fill="none" stroke="#faf2ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CENTRES = [
  {name:'Tadika Taman Merak',town:'Taman Merak, Simpang Ampat',kinds:['kg'],
   addr:'61, Lorong Merak 64, Taman Idaman, 14100 Simpang Ampat, Pulau Pinang',map:'Tadika Taman Merak Simpang Ampat'},
@@ -561,9 +562,10 @@ const CENTRES = [
   addr:'65 & 67, Lorong Idaman 1/3, Taman Idaman, 14100 Simpang Ampat, Pulau Pinang',map:'Tadika Merak Pintar'},
  {name:'Tadika Merak Cemerlang',town:'Taman Bakap Indah, Sungai Bakap',kinds:['kg','ac'],
   addr:'2A & 6, Lorong Bakap Indah 4/4, Taman Bakap Indah, 14200 Sungai Bakap, Pulau Pinang',map:'Tadika Merak Cemerlang'}];
-const ICO = {kg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
- ac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>'};
-const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5 7 12.1 7 12.1s7-7.1 7-12.1c0-3.9-3.1-6.9-7-6.9Z" fill="#c76f6c"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg>';
+const HLI = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>'];
+const ICO = {kg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+ ac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>'};
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>';
 const GAL = ['#FAF9FD','#F5F3FA','#FFFFFF','#F5F3FA','#FFFFFF','#FAF9FD'];
 const $ = s => document.querySelector(s);
 const waHref = (lang, centre) => {
@@ -583,7 +585,7 @@ function render(lang){
   if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
  });
  $('#vals').innerHTML = t.vals.map(v => `<div><h3><i></i>${esc(v[0])}</h3><p>${esc(v[1])}</p></div>`).join('');
- $('#hls').innerHTML = t.hl.map((h,i) => `<div><span class="n">${['A','B','C'][i]}</span><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p></div>`).join('');
+ $('#hls').innerHTML = t.hl.map((h,i) => `<div><span class="n">${HLI[i]}</span><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p></div>`).join('');
  const tabs = $('#ptabs');
  tabs.innerHTML = t.progs.map((p,i) => `<button role="tab" id="tab${i}" aria-controls="ppanel" aria-selected="${i===cur}" tabindex="${i===cur?0:-1}" data-i="${i}"><small>${esc(p[1])}</small><b>${esc(p[0])}</b></button>`).join('');
  const showTab = i => { const prev = cur; cur = i; const pn = $('#ppanel'); pn.classList.remove('slide-r','slide-l'); if (i !== prev) { void pn.offsetWidth; pn.classList.add(i > prev ? 'slide-r' : 'slide-l'); } const p = t.progs[i];
@@ -594,7 +596,7 @@ function render(lang){
  tabs.onkeydown = e => { if (e.key!=='ArrowRight' && e.key!=='ArrowLeft') return; const n=t.progs.length; const i=(cur+(e.key==='ArrowRight'?1:n-1))%n; showTab(i); tabs.querySelectorAll('button')[i].focus(); };
  showTab(cur);
  $('#aft').innerHTML = t.aft.map(o => `<li>${TICK}<span>${esc(o)}</span></li>`).join('');
- $('#cens').innerHTML = CENTRES.map((c,i) => `<article class="cen" id="cen-${i}"><div class="top"><div><h3>${esc(c.name)}</h3><div class="town">${esc(c.town)}</div></div></div><ul class="svc">${c.kinds.map(k=>`<li class="${k}">${ICO[k]}<div><b>${esc(k==='kg'?t.sKg:t.sAc)}</b><small>${esc(k==='kg'?t.sKgD:t.sAcD)}</small></div></li>`).join('')}</ul><div class="addr">${PIN}<address>${esc(c.addr)}</address></div><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}">${esc(t.cDir)}<span aria-hidden="true">→</span></a></article>`).join('');
+ $('#cens').innerHTML = CENTRES.map((c,i) => `<article class="cen" id="cen-${i}"><div class="top"><div><h3>${esc(c.name)}</h3><div class="town">${esc(c.town)}</div></div></div><ul class="svc">${c.kinds.map(k=>`<li class="${k}">${ICO[k]}<div><b>${esc(k==='kg'?t.sKg:t.sAc)}</b><small>${esc(k==='kg'?t.sKgD:t.sAcD)}</small></div></li>`).join('')}</ul><div class="addr">${PIN}<address>${esc(c.addr)}</address></div><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}">${esc(t.cDir)}<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></article>`).join('');
  $('#gal').innerHTML = t.gal.map((g,i) => `<figure><div class="arch"><div class="ph" style="background:${GAL[i]}"><img src="assets/logo.png" alt="" style="width:34%;opacity:.45;filter:none"></div></div><figcaption class="cap">${esc(g)}</figcaption></figure>`).join('');
  $('#steps').innerHTML = t.steps.map(s => `<li><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('');
  $('#faqs').innerHTML = t.faqs.map((f,i) => `<details${i===0?' open':''}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
