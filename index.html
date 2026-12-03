@@ -67,6 +67,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .scene{display:block;width:100%;height:auto;max-height:520px}
 @media (prefers-reduced-motion:no-preference){.cloud{animation:drift 14s ease-in-out infinite alternate}.cloud.b{animation-duration:18s}}
 @keyframes drift{to{transform:translateX(26px)}}
+.jkm{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--slate);border-radius:999px;padding:8px 18px 8px 10px;font-weight:800;font-size:15px;margin-bottom:22px;box-shadow:0 4px 0 rgba(79,76,105,.15)}
+.jkm svg{width:28px;height:28px;flex:none}
 /* rings divider */
 .rings{height:14px;background:linear-gradient(var(--rose-l) 0 33%,var(--cream) 33% 66%,var(--mint) 66%)}
 /* why us */
@@ -150,6 +152,7 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
 <section class="hero">
  <div class="wrap">
   <div class="hero-text">
+   <div class="jkm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3.2v6.1c0 5-3.4 8.9-8 10.7-4.6-1.8-8-5.7-8-10.7V5.2Z" fill="#4f4c69"/><path d="M8 12.2l2.7 2.7L16.3 9" fill="none" stroke="#f9c713" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="jkm">Registered with the Department of Social Welfare (JKM)</span></div>
    <div class="kicker" data-t="heroKicker">Kindergarten in Penang</div>
    <h1 data-t="heroTitle" data-html>A warm home where <span>little hearts</span> grow</h1>
    <p class="lead" data-t="heroLead">At Lovely House, every child is known by name, cared for with patience, and encouraged to learn through play — in English, Bahasa Melayu and Mandarin.</p>
@@ -245,6 +248,7 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
     <dt>WhatsApp</dt><dd class="blank" data-t="tbc">To be added</dd>
     <dt data-t="lEmail">Email</dt><dd class="blank" data-t="tbc">To be added</dd>
     <dt data-t="lHours">Hours</dt><dd class="blank" data-t="tbc">To be added</dd>
+    <dt data-t="lJkm">JKM registration no.</dt><dd class="blank" data-t="tbc">To be added</dd>
    </dl>
   </div>
   <div class="visit">
@@ -259,7 +263,7 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
 
 <footer>
  <div class="wrap">
-  <div><img src="assets/logo.png" alt=""><b>Lovely House 温爱幼儿园</b></div>
+  <div><img src="assets/logo.png" alt=""><b>Lovely House 温爱幼儿园</b><div data-t="jkm" style="margin-top:6px;font-size:14px;opacity:.85">Registered with the Department of Social Welfare (JKM)</div></div>
   <div>© <span id="yr"></span> Lovely House · www.lovelyhouse.com.my</div>
  </div>
 </footer>
@@ -281,7 +285,7 @@ en:{navAbout:'About us',navProg:'Programmes',navCampus:'Campus',navContact:'Cont
  sampleNote:'Sample text — to be replaced with Lovely House\'s own details.',
  progKicker:'Programmes',progTitle:'A class for every stage',progLead:'Our kindergarten classes follow the national preschool curriculum, taught through stories, songs, hands-on activities and outdoor play.',
  campusKicker:'Our campus',campusTitle:'Bright, safe spaces to explore',campusLead:'Photos of our classrooms and play areas are coming soon.',
- contactKicker:'Contact us',contactTitle:'We\'d love to meet you',lAddr:'Address',lPhone:'Phone',lEmail:'Email',lHours:'Hours',tbc:'To be added',
+ contactKicker:'Contact us',contactTitle:'We\'d love to meet you',lAddr:'Address',lPhone:'Phone',lEmail:'Email',lHours:'Hours',lJkm:'JKM registration no.',jkm:'Registered with the Department of Social Welfare (JKM)',tbc:'To be added',
  visitTitle:'Come and see us',visitLead:'The best way to choose a kindergarten is to visit. Message us on WhatsApp to book a tour — your child is welcome to come along and play.',
  feats:[['Trilingual from day one','Children hear and use English, Bahasa Melayu and Mandarin every day, naturally.'],
   ['Small, caring classes','Fewer children per teacher means more attention, more patience and more smiles.'],
@@ -304,7 +308,7 @@ ms:{navAbout:'Tentang kami',navProg:'Program',navCampus:'Kampus',navContact:'Hub
  sampleNote:'Teks contoh — akan diganti dengan maklumat sebenar Lovely House.',
  progKicker:'Program',progTitle:'Kelas untuk setiap peringkat',progLead:'Kelas tadika kami mengikut Kurikulum Standard Prasekolah Kebangsaan, diajar melalui cerita, lagu, aktiviti amali dan permainan luar.',
  campusKicker:'Kampus kami',campusTitle:'Ruang yang ceria dan selamat untuk meneroka',campusLead:'Gambar bilik darjah dan kawasan permainan kami akan dikongsi tidak lama lagi.',
- contactKicker:'Hubungi kami',contactTitle:'Kami ingin berjumpa anda',lAddr:'Alamat',lPhone:'Telefon',lEmail:'E-mel',lHours:'Waktu operasi',tbc:'Akan ditambah',
+ contactKicker:'Hubungi kami',contactTitle:'Kami ingin berjumpa anda',lAddr:'Alamat',lPhone:'Telefon',lEmail:'E-mel',lHours:'Waktu operasi',lJkm:'No. pendaftaran JKM',jkm:'Berdaftar dengan Jabatan Kebajikan Masyarakat (JKM)',tbc:'Akan ditambah',
  visitTitle:'Datanglah melawat',visitLead:'Cara terbaik memilih tadika ialah dengan melawatnya. Hantar mesej WhatsApp untuk menempah lawatan — anak anda juga dialu-alukan untuk datang bermain.',
  feats:[['Tiga bahasa sejak hari pertama','Kanak-kanak mendengar dan menggunakan Bahasa Inggeris, Bahasa Melayu dan Mandarin setiap hari secara semula jadi.'],
   ['Kelas kecil yang penyayang','Bilangan murid yang kecil bagi setiap guru bermakna lebih perhatian, lebih kesabaran dan lebih senyuman.'],
@@ -327,7 +331,7 @@ zh:{navAbout:'关于我们',navProg:'课程',navCampus:'校园环境',navContact
  sampleNote:'示范文字——之后会换成温爱幼儿园的真实资料。',
  progKicker:'课程',progTitle:'每个阶段，都有适合的班级',progLead:'幼儿园各班级依照国家学前教育课程标准，通过故事、儿歌、动手活动和户外游戏来教学。',
  campusKicker:'校园环境',campusTitle:'明亮、安全的探索空间',campusLead:'课室和游乐区的照片即将上传。',
- contactKicker:'联系我们',contactTitle:'期待与您见面',lAddr:'地址',lPhone:'电话',lEmail:'电邮',lHours:'上课时间',tbc:'待补充',
+ contactKicker:'联系我们',contactTitle:'期待与您见面',lAddr:'地址',lPhone:'电话',lEmail:'电邮',lHours:'上课时间',lJkm:'福利部注册编号',jkm:'马来西亚社会福利部（JKM）注册认证',tbc:'待补充',
  visitTitle:'欢迎来参观',visitLead:'选幼儿园，最好的方法就是亲自来看看。WhatsApp 我们预约参观时间，欢迎带孩子一起来玩。',
  feats:[['从第一天起三语学习','孩子每天自然地听、说英文、马来文和华文。'],
   ['小班制，用心照顾','每位老师照顾的孩子更少，就有更多关注、更多耐心、更多笑容。'],
