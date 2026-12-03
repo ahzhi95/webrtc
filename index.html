@@ -117,6 +117,17 @@ html:lang(zh-Hans) .quote{font-style:normal}
 .aft li svg{width:22px;height:22px;flex:none;margin-top:3px}
 .reg{display:inline-flex;align-items:center;gap:9px;margin-top:6px;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px 6px 8px}
 .reg svg{width:22px;height:22px;flex:none}
+.enrol{display:inline-flex;align-items:center;gap:10px;background:var(--cream);color:#3a3852;border-radius:999px;padding:8px 18px 8px 12px;font-size:15px;margin-bottom:16px}
+.enrol span{width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px rgba(181,89,90,.25)}
+@media (prefers-reduced-motion:no-preference){.enrol span{animation:pulse 2s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(181,89,90,0)}}
+.hl{margin-bottom:44px}
+.hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hls>div{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.hls .n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tint-blush);color:var(--rose);font-family:Fraunces,serif;font-size:19px;margin-bottom:14px}
+.hls h3{font-size:22px;margin-bottom:6px}.hls p{margin:0;color:var(--muted);font-size:16px}
+.aq{grid-column:1/-1;margin:6px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-family:Fraunces,"Noto Serif SC",serif;font-size:clamp(19px,2vw,23px);font-style:italic;color:#fdf7cf!important}
+html:lang(zh-Hans) .aq{font-style:normal}
 /* centres */
 .cens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .cen{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
@@ -190,7 +201,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
  .hero .wrap,.about,.aft,.faq,.contact,.head,footer .wrap{grid-template-columns:minmax(0,1fr)}
  .hero .arch{max-width:280px}
  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
- .cens{grid-template-columns:minmax(0,1fr)}
+ .cens,.hls{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
  .brand b{font-size:18px}.brand img{width:40px;height:40px}.bar{gap:10px;padding-inline:14px}
@@ -232,6 +243,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
  <div class="halo" aria-hidden="true"></div>
  <div class="wrap">
   <div>
+   <div class="enrol"><span></span><b data-t="heroBadge">2027 enrolment now open</b></div>
    <ul class="creds">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#faf2ad"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4f4c69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credKpm">Kindergarten registered with the Ministry of Education (KPM)</span></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#cbe2d1"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4f4c69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credJkm">After-school care registered with the Social Welfare Department (JKM)</span></li>
@@ -283,6 +295,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
    <div><div class="kicker" data-t="progKicker">Kindergarten programmes</div><h2 data-t="progTitle">A class for every stage, age 3 to 6</h2></div>
    <p class="lead" data-t="progLead"></p>
   </div>
+  <div class="hl"><div class="kicker" data-t="hlKicker">How we teach</div><div class="hls" id="hls"></div></div>
   <div class="progs" id="progs"></div>
   <div class="sess"><span data-t="half">Half day</span><span data-t="full">Full day</span></div>
 
@@ -294,6 +307,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
     <div class="reg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#cbe2d1"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4f4c69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credJkmShort">Registered with JKM</span></div>
    </div>
    <ul id="aft"></ul>
+   <p class="aq" data-t="aftQuote"></p>
   </div>
   <p class="note" data-t="sampleNote2">Class details are sample text — to be confirmed by Lovely House.</p>
  </div>
@@ -349,7 +363,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
    <p class="lead" data-t="contactLead"></p>
    <dl>
     <dt data-t="lCentres">Centres</dt><dd data-t="vCentres"></dd>
-    <dt data-t="lPhone">Phone</dt><dd class="blank" data-t="tbc">To be added</dd>
+    <dt data-t="lPhone">Phone</dt><dd><a href="tel:+60125591456" style="font-weight:700;color:var(--ink);white-space:nowrap">+60 12-559 1456</a></dd>
+    <dt data-t="lPerson">Contact person</dt><dd>Madam Ong</dd>
     <dt>WhatsApp</dt><dd><a class="wa-link" href="#contact" style="font-weight:700;color:var(--ink)">012-559 1456</a></dd>
     <dt data-t="lEmail">Email</dt><dd class="blank" data-t="tbc">To be added</dd>
     <dt data-t="lHours">Hours</dt><dd class="blank" data-t="tbc">To be added</dd>
@@ -367,7 +382,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
  <div class="wrap">
   <div>
    <div class="fb"><img src="assets/logo.png" alt=""><div><b>Lovely House</b><span style="font-family:'Noto Serif SC',serif">温爱幼儿园 · 温爱安亲班</span></div></div>
-   <p style="margin:16px 0 0" data-t="footLine"></p>
+   <p style="margin:16px 0 4px" data-t="footLine"></p>
+   <p style="margin:0;font-family:Fraunces,'Noto Serif SC',serif;font-style:italic;color:#f2b9b6" data-t="footTag"></p>
   </div>
   <ul>
    <li data-t="credKpm">Kindergarten registered with the Ministry of Education (KPM)</li>
@@ -386,25 +402,25 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 const WHATSAPP = '60125591456'; // e.g. '60123456789' (country code, no + or spaces)
 
 const T = {
-en:{cNext:'Right next door to the kindergarten.',cAcTag:'After-school care',legalHead:'Lovely House is the brand name of',mapBtn:'See our centres',vCentres:'3 kindergartens and 2 after-school centres — see Our centres above',lCentres:'Centres',cBoth:'Kindergarten and after-school care',cKgOnly:'Kindergarten',cWa:'WhatsApp this centre',cMap:'Open in Google Maps',cAc:'Lovely House After-school Care',cKg:'Lovely House Kindergarten',cenLead:'Every centre shares the same teachers\' standards, curriculum and care. Choose the one closest to home.',cenTitle:'Three centres, one Lovely House family',cenKicker:'Our centres',nCentres:'Our centres',nAbout:'About',nProg:'Programmes',nCampus:'Campus',nAdm:'Admissions',nFaq:'FAQ',nContact:'Contact',
+en:{footTag:'Learning with love and care · Where little ones shine',lPerson:'Contact person',aftQuote:'Let Lovely House be your child\'s second home — a place to learn with peace of mind and grow up happy.',hl:[["Oxford English", "Phonics, reading and confident speaking, taught with the Oxford English programme."], ["STEM", "Simple science, building and problem-solving activities that spark curiosity."], ["Hands-on learning", "Children learn by doing — touching, making, sorting and exploring."]],hlKicker:'How we teach',heroBadge:'2027 enrolment now open',cNext:'Right next door to the kindergarten.',cAcTag:'After-school care',legalHead:'Lovely House is the brand name of',mapBtn:'See our centres',vCentres:'3 kindergartens and 2 after-school centres — see Our centres above',lCentres:'Centres',cBoth:'Kindergarten and after-school care',cKgOnly:'Kindergarten',cWa:'WhatsApp this centre',cMap:'Open in Google Maps',cAc:'Lovely House After-school Care',cKg:'Lovely House Kindergarten',cenLead:'Every centre shares the same teachers\' standards, curriculum and care. Choose the one closest to home.',cenTitle:'Three centres, one Lovely House family',cenKicker:'Our centres',nCentres:'Our centres',nAbout:'About',nProg:'Programmes',nCampus:'Campus',nAdm:'Admissions',nFaq:'FAQ',nContact:'Contact',
  credKpm:'Kindergartens registered with the Ministry of Education (KPM)',credJkm:'After-school centres registered with the Social Welfare Department (JKM)',credJkmShort:'Registered with JKM',
  heroKicker:'3 kindergartens and 2 after-school centres in Penang',heroTitle:'Where little hearts are <em>held with care</em>',
  heroLead:'Lovely House runs three trilingual kindergartens for ages 3 to 6, and two after-school centres for Primary 1 to 6 right next door — in Simpang Ampat and Sungai Bakap.',
  ctaVisit:'Book a school visit',ctaProg:'Our programmes',ctaEnquire:'Enquire on WhatsApp',photoSoon:'School photo coming soon',
- s1b:'3 kindergartens',s1:'Age 3 to 6, Nursery to K3',s2b:'2 after-school centres',s2:'Primary 1 to 6, next to our kindergartens',s3b:'Three languages',s3:'English, Bahasa Melayu, Mandarin',s4b:'Qualified teachers',s4:'Tuition by primary school teachers',
+ s1b:'3 kindergartens',s1:'Age 3 to 6, Nursery to K3',s2b:'2 after-school centres',s2:'Primary 1 to 6, next to our kindergartens',s3b:'Oxford English and STEM',s3:'Hands-on learning in three languages',s4b:'Qualified teachers',s4:'Tuition by primary school teachers',
  aboutKicker:'About Lovely House',aboutTitle:'Love first, learning always',
- aboutLead:'For more than twenty years, families in Simpang Ampat and Sungai Bakap have trusted us with their little ones. Our Chinese name, 温爱, means "warm love". Our logo shows a large hand holding a small one — the promise we make to every family: we will guide your child, gently and with care.',
+ aboutLead:'For more than twenty years, families in Simpang Ampat and Sungai Bakap have trusted us with their little ones — and we have watched many of them grow into confident, outstanding students. Our Chinese name, 温爱, means "warm love". Our logo shows a large hand holding a small one: our promise to guide every child, gently and with care.',
  vals:[['Warmth','Every child is known by name and cared for with patience.'],['Three languages','English, Bahasa Melayu and Mandarin, used naturally every day.'],['Learning through play','Curiosity and confidence grow from stories, music and hands-on work.'],['Partnership','We keep parents close, and work hand in hand with every family.']],
  prinKicker:'A word from our principal',prinQuote:'"Every child who walks through our door should feel safe, loved and capable. We work hand in hand with every family to give them all three."',
  prinName:'Principal\'s name — to be added',prinRole:'Principal, Lovely House',sampleNote:'Sample text — to be replaced with Lovely House\'s own words.',
- progKicker:'Kindergarten programmes',progTitle:'A class for every stage, age 3 to 6',progLead:'Our kindergarten follows the national preschool curriculum, taught through stories, songs, hands-on activities and play.',
+ progKicker:'Kindergarten programmes',progTitle:'A class for every stage, age 3 to 6',progLead:'Our kindergarten follows the national preschool curriculum, enriched with the Oxford English programme, STEM and hands-on learning.',
  progs:[['Nursery','Age 3',['Gentle first days at school','Songs, stories and sensory play','Self-help skills and friendship']],
   ['K1','Age 4',['Early reading and phonics','Counting and number play','Speaking in three languages']],
   ['K2','Age 5',['Reading and writing sentences','Maths, science and projects','Confidence to share and present']],
   ['K3','Age 6',['Reading, writing and maths readiness','Habits for independent work','Ready for Primary 1']]],
  half:'Half day',full:'Full day',
  aftKicker:'Lovely House after-school care',aftTitle:'Primary 1 to 6',aftLead:'A safe, caring place after school, in the building right next to our kindergarten. Our tutors are primary school teachers, so children get real help with every subject.',
- aft:['Full-subject tuition','Taught by primary school teachers','Lunch and rest','Revision and exam preparation','Van transport can be arranged'],
+ aft:["Full-subject tuition by primary school teachers", "Homework guidance", "Daily revision to strengthen weak areas", "Exam preparation", "Nutritious meals", "A safe, clean and cosy place to study", "Van transport can be arranged"],
  sampleNote2:'Class details are sample text — to be confirmed by Lovely House.',
  campusKicker:'Our campus',campusTitle:'Bright, safe spaces to grow',campusLead:'Photos of our classrooms and learning spaces are coming soon.',
  gal:['Classrooms','Reading corner','Play area','Art room','Dining area','Study room'],
@@ -422,25 +438,25 @@ en:{cNext:'Right next door to the kindergarten.',cAcTag:'After-school care',lega
  lAddr:'Address',lPhone:'Phone',lEmail:'Email',lHours:'Hours',lKpm:'KPM registration no.',lJkm:'JKM registration no.',tbc:'To be added',
  mapSoon:'Find each centre\'s address and Google Maps link under Our centres.',footLine:'3 kindergartens (age 3–6) and 2 after-school centres (Primary 1–6) in Simpang Ampat and Sungai Bakap, Penang.'},
 
-ms:{cNext:'Betul-betul di sebelah tadika.',cAcTag:'Pusat jagaan',legalHead:'Lovely House ialah nama jenama bagi',mapBtn:'Lihat pusat kami',vCentres:'3 tadika dan 2 pusat jagaan — lihat Pusat kami di atas',lCentres:'Pusat',cBoth:'Tadika dan pusat jagaan selepas sekolah',cKgOnly:'Tadika',cWa:'WhatsApp pusat ini',cMap:'Buka di Google Maps',cAc:'Pusat Jagaan Lovely House',cKg:'Tadika Lovely House',cenLead:'Setiap pusat berkongsi standard guru, kurikulum dan penjagaan yang sama. Pilih yang paling dekat dengan rumah anda.',cenTitle:'Tiga pusat, satu keluarga Lovely House',cenKicker:'Pusat kami',nCentres:'Pusat kami',nAbout:'Tentang',nProg:'Program',nCampus:'Kampus',nAdm:'Pendaftaran',nFaq:'Soalan lazim',nContact:'Hubungi',
+ms:{footTag:'Belajar dengan kasih sayang · Tempat si kecil bersinar',lPerson:'Untuk dihubungi',aftQuote:'Jadikan Lovely House rumah kedua anak anda — tempat belajar dengan tenang dan membesar dengan gembira.',hl:[["Oxford English", "Fonik, membaca dan bertutur dengan yakin, diajar melalui program Oxford English."], ["STEM", "Aktiviti sains, membina dan menyelesaikan masalah yang mudah untuk menyemai rasa ingin tahu."], ["Pembelajaran amali", "Kanak-kanak belajar dengan melakukan — menyentuh, membuat, menyusun dan meneroka."]],hlKicker:'Cara kami mengajar',heroBadge:'Pendaftaran 2027 kini dibuka',cNext:'Betul-betul di sebelah tadika.',cAcTag:'Pusat jagaan',legalHead:'Lovely House ialah nama jenama bagi',mapBtn:'Lihat pusat kami',vCentres:'3 tadika dan 2 pusat jagaan — lihat Pusat kami di atas',lCentres:'Pusat',cBoth:'Tadika dan pusat jagaan selepas sekolah',cKgOnly:'Tadika',cWa:'WhatsApp pusat ini',cMap:'Buka di Google Maps',cAc:'Pusat Jagaan Lovely House',cKg:'Tadika Lovely House',cenLead:'Setiap pusat berkongsi standard guru, kurikulum dan penjagaan yang sama. Pilih yang paling dekat dengan rumah anda.',cenTitle:'Tiga pusat, satu keluarga Lovely House',cenKicker:'Pusat kami',nCentres:'Pusat kami',nAbout:'Tentang',nProg:'Program',nCampus:'Kampus',nAdm:'Pendaftaran',nFaq:'Soalan lazim',nContact:'Hubungi',
  credKpm:'Tadika berdaftar dengan Kementerian Pendidikan Malaysia (KPM)',credJkm:'Pusat jagaan berdaftar dengan Jabatan Kebajikan Masyarakat (JKM)',credJkmShort:'Berdaftar dengan JKM',
  heroKicker:'3 tadika dan 2 pusat jagaan selepas sekolah di Pulau Pinang',heroTitle:'Tempat si kecil <em>dijaga dengan kasih sayang</em>',
  heroLead:'Lovely House mengendalikan tiga tadika tiga bahasa untuk kanak-kanak 3 hingga 6 tahun, dan dua pusat jagaan selepas sekolah untuk murid Tahun 1 hingga 6 betul-betul di sebelah — di Simpang Ampat dan Sungai Bakap.',
  ctaVisit:'Tempah lawatan sekolah',ctaProg:'Program kami',ctaEnquire:'Tanya melalui WhatsApp',photoSoon:'Gambar sekolah akan dikongsi',
- s1b:'3 tadika',s1:'Umur 3 hingga 6, Nursery hingga K3',s2b:'2 pusat jagaan',s2:'Tahun 1 hingga 6, di sebelah tadika kami',s3b:'Tiga bahasa',s3:'Bahasa Inggeris, Bahasa Melayu, Mandarin',s4b:'Guru berkelayakan',s4:'Tuisyen oleh guru sekolah rendah',
+ s1b:'3 tadika',s1:'Umur 3 hingga 6, Nursery hingga K3',s2b:'2 pusat jagaan',s2:'Tahun 1 hingga 6, di sebelah tadika kami',s3b:'Oxford English dan STEM',s3:'Pembelajaran amali dalam tiga bahasa',s4b:'Guru berkelayakan',s4:'Tuisyen oleh guru sekolah rendah',
  aboutKicker:'Tentang Lovely House',aboutTitle:'Kasih sayang dahulu, pembelajaran sentiasa',
- aboutLead:'Sejak lebih dua puluh tahun lalu, keluarga di Simpang Ampat dan Sungai Bakap mempercayakan si kecil mereka kepada kami. Nama Cina kami, 温爱, bermaksud "kasih sayang yang hangat". Logo kami menunjukkan tangan besar memegang tangan kecil — janji kami kepada setiap keluarga: kami akan membimbing anak anda dengan lembut dan penuh perhatian.',
+ aboutLead:'Sejak lebih dua puluh tahun lalu, keluarga di Simpang Ampat dan Sungai Bakap mempercayakan si kecil mereka kepada kami — dan ramai daripada mereka telah membesar menjadi pelajar yang yakin dan cemerlang. Nama Cina kami, 温爱, bermaksud "kasih sayang yang hangat". Logo kami menunjukkan tangan besar memegang tangan kecil: janji kami untuk membimbing setiap anak dengan lembut dan penuh perhatian.',
  vals:[['Kemesraan','Setiap kanak-kanak dikenali dengan nama dan dijaga dengan sabar.'],['Tiga bahasa','Bahasa Inggeris, Bahasa Melayu dan Mandarin digunakan setiap hari.'],['Belajar melalui bermain','Rasa ingin tahu dan keyakinan tumbuh melalui cerita, muzik dan aktiviti amali.'],['Kerjasama','Kami sentiasa rapat dengan ibu bapa dan bekerjasama dengan setiap keluarga.']],
  prinKicker:'Kata-kata pengetua',prinQuote:'"Setiap kanak-kanak yang melangkah masuk ke sekolah kami harus berasa selamat, disayangi dan mampu. Kami bekerjasama dengan setiap keluarga untuk memberikan ketiga-tiganya."',
  prinName:'Nama pengetua — akan ditambah',prinRole:'Pengetua, Lovely House',sampleNote:'Teks contoh — akan diganti dengan kata-kata sebenar Lovely House.',
- progKicker:'Program tadika',progTitle:'Kelas untuk setiap peringkat, umur 3 hingga 6',progLead:'Tadika kami mengikut Kurikulum Standard Prasekolah Kebangsaan, diajar melalui cerita, lagu, aktiviti amali dan permainan.',
+ progKicker:'Program tadika',progTitle:'Kelas untuk setiap peringkat, umur 3 hingga 6',progLead:'Tadika kami mengikut Kurikulum Standard Prasekolah Kebangsaan, diperkaya dengan program Oxford English, STEM dan pembelajaran amali.',
  progs:[['Nursery','Umur 3',['Hari pertama ke sekolah dengan lembut','Lagu, cerita dan permainan deria','Kemahiran urus diri dan berkawan']],
   ['K1','Umur 4',['Asas membaca dan fonik','Mengira dan bermain nombor','Bertutur dalam tiga bahasa']],
   ['K2','Umur 5',['Membaca dan menulis ayat','Matematik, sains dan projek','Yakin berkongsi dan membentang']],
   ['K3','Umur 6',['Persediaan membaca, menulis dan matematik','Tabiat belajar berdikari','Bersedia ke Tahun 1']]],
  half:'Separuh hari',full:'Sehari penuh',
  aftKicker:'Pusat jagaan selepas sekolah Lovely House',aftTitle:'Tahun 1 hingga 6',aftLead:'Tempat yang selamat dan penyayang selepas sekolah, di bangunan betul-betul di sebelah tadika kami. Tutor kami ialah guru sekolah rendah, jadi anak mendapat bimbingan sebenar untuk setiap subjek.',
- aft:['Tuisyen semua subjek','Diajar oleh guru sekolah rendah','Makan tengah hari dan rehat','Ulang kaji dan persediaan peperiksaan','Pengangkutan van boleh diatur'],
+ aft:["Tuisyen semua subjek oleh guru sekolah rendah", "Bimbingan kerja rumah", "Ulang kaji harian untuk mengukuhkan subjek lemah", "Persediaan peperiksaan", "Makanan berkhasiat", "Tempat belajar yang selamat, bersih dan selesa", "Pengangkutan van boleh diatur"],
  sampleNote2:'Butiran kelas ialah teks contoh — akan disahkan oleh Lovely House.',
  campusKicker:'Kampus kami',campusTitle:'Ruang yang ceria dan selamat untuk membesar',campusLead:'Gambar bilik darjah dan ruang pembelajaran kami akan dikongsi tidak lama lagi.',
  gal:['Bilik darjah','Sudut bacaan','Kawasan permainan','Bilik seni','Ruang makan','Bilik belajar'],
@@ -458,25 +474,25 @@ ms:{cNext:'Betul-betul di sebelah tadika.',cAcTag:'Pusat jagaan',legalHead:'Love
  lAddr:'Alamat',lPhone:'Telefon',lEmail:'E-mel',lHours:'Waktu operasi',lKpm:'No. pendaftaran KPM',lJkm:'No. pendaftaran JKM',tbc:'Akan ditambah',
  mapSoon:'Alamat dan pautan Google Maps setiap pusat ada di bahagian Pusat kami.',footLine:'3 tadika (umur 3–6) dan 2 pusat jagaan selepas sekolah (Tahun 1–6) di Simpang Ampat dan Sungai Bakap, Pulau Pinang.'},
 
-zh:{cNext:'就在幼儿园隔壁。',cAcTag:'安亲班',legalHead:'Lovely House 温爱 为以下注册公司的品牌',mapBtn:'查看分校',vCentres:'3 间幼儿园、2 间安亲班——详见上方"分校"',lCentres:'分校',cBoth:'幼儿园 + 安亲班',cKgOnly:'幼儿园',cWa:'WhatsApp 这间分校',cMap:'在 Google 地图打开',cAc:'Lovely House 温爱安亲班',cKg:'Lovely House 温爱幼儿园',cenLead:'每间分校都有同样的师资标准、课程和照顾。选离家最近的一间就好。',cenTitle:'三间分校，同一个温爱大家庭',cenKicker:'分校',nCentres:'分校',nAbout:'关于我们',nProg:'课程',nCampus:'校园',nAdm:'入学',nFaq:'常见问题',nContact:'联系我们',
+zh:{footTag:'用爱与陪伴教育孩子 · Where little ones shine',lPerson:'联络人',aftQuote:'让温爱成为孩子安心学习、快乐成长的第二个家。',hl:[["Oxford 英文", "采用 Oxford 英文课程，打好拼音、阅读和口语基础。"], ["STEM", "简单的科学、建构和解决问题活动，激发孩子的好奇心。"], ["动手学习", "让孩子在动手中学习：摸一摸、做一做、分一分、探索一下。"]],hlKicker:'我们怎么教',heroBadge:'2027 年招生中',cNext:'就在幼儿园隔壁。',cAcTag:'安亲班',legalHead:'Lovely House 温爱 为以下注册公司的品牌',mapBtn:'查看分校',vCentres:'3 间幼儿园、2 间安亲班——详见上方"分校"',lCentres:'分校',cBoth:'幼儿园 + 安亲班',cKgOnly:'幼儿园',cWa:'WhatsApp 这间分校',cMap:'在 Google 地图打开',cAc:'Lovely House 温爱安亲班',cKg:'Lovely House 温爱幼儿园',cenLead:'每间分校都有同样的师资标准、课程和照顾。选离家最近的一间就好。',cenTitle:'三间分校，同一个温爱大家庭',cenKicker:'分校',nCentres:'分校',nAbout:'关于我们',nProg:'课程',nCampus:'校园',nAdm:'入学',nFaq:'常见问题',nContact:'联系我们',
  credKpm:'幼儿园 · 教育部（KPM）注册',credJkm:'安亲班 · 社会福利部（JKM）注册',credJkmShort:'社会福利部（JKM）注册',
  heroKicker:'槟城 3 间幼儿园 · 2 间安亲班',heroTitle:'让小小心灵，<em>被温柔地守护</em>',
  heroLead:'温爱幼儿园设有三间三语幼儿园（3 至 6 岁），以及就在隔壁的两间温爱安亲班（一至六年级），位于 Simpang Ampat 和 Sungai Bakap。',
  ctaVisit:'预约参观学校',ctaProg:'了解课程',ctaEnquire:'WhatsApp 询问',photoSoon:'学校照片即将上传',
- s1b:'3 间幼儿园',s1:'3 至 6 岁，Nursery 至 K3',s2b:'2 间安亲班',s2:'一至六年级，就在幼儿园隔壁',s3b:'三语教学',s3:'英文、马来文、华文',s4b:'专业师资',s4:'由小学老师任教补习',
+ s1b:'3 间幼儿园',s1:'3 至 6 岁，Nursery 至 K3',s2b:'2 间安亲班',s2:'一至六年级，就在幼儿园隔壁',s3b:'Oxford 英文 · STEM',s3:'三语环境，动手学习',s4b:'专业师资',s4:'由小学老师任教补习',
  aboutKicker:'关于温爱',aboutTitle:'以爱为先，学习不停',
- aboutLead:'二十多年来，Simpang Ampat 和 Sungai Bakap 的家长把孩子交给我们。"温爱"代表温暖的爱。我们的 Logo 是一只大手牵着一只小手——这是我们对每个家庭的承诺：用心、温柔地引导您的孩子。',
+ aboutLead:'二十多年来，Simpang Ampat 和 Sungai Bakap 的家长把孩子交给我们，我们也陪伴了许多孩子成长为自信、优秀的学生。"温爱"代表温暖的爱。我们的 Logo 是一只大手牵着一只小手——这是我们对每个家庭的承诺：用心、温柔地引导您的孩子。',
  vals:[['温暖','老师叫得出每个孩子的名字，用耐心照顾每一位。'],['三语环境','每天自然地使用英文、马来文和华文。'],['在游戏中学习','从故事、音乐和动手活动中，培养好奇心和自信。'],['家校合作','与家长保持密切沟通，携手陪伴孩子成长。']],
  prinKicker:'园长的话',prinQuote:'"每一个走进我们校门的孩子，都应该感到安全、被爱、有能力。我们与每个家庭携手，给孩子这三样东西。"',
  prinName:'园长姓名——待补充',prinRole:'温爱幼儿园 园长',sampleNote:'示范文字——之后会换成温爱幼儿园自己的话。',
- progKicker:'幼儿园课程',progTitle:'每个阶段，都有适合的班级',progLead:'幼儿园依照国家学前教育课程标准，通过故事、儿歌、动手活动和游戏来教学。',
+ progKicker:'幼儿园课程',progTitle:'每个阶段，都有适合的班级',progLead:'幼儿园依照国家学前教育课程标准，并加入 Oxford 英文课程、STEM 和动手学习（hands-on learning）。',
  progs:[['Nursery','3 岁',['温和地开始上学的第一步','儿歌、故事和感官游戏','生活自理，学习交朋友']],
   ['K1','4 岁',['阅读和拼音启蒙','数数和数字游戏','用三种语言表达自己']],
   ['K2','5 岁',['读写句子','数学、科学和专题活动','自信地分享和表达']],
   ['K3','6 岁',['读、写、数学的入学准备','培养独立学习的习惯','准备好升上一年级']]],
  half:'半日班',full:'全日班',
  aftKicker:'Lovely House 温爱安亲班',aftTitle:'一年级至六年级',aftLead:'放学后安全、温暖的去处，就在幼儿园隔壁的建筑。由小学老师亲自教导，每一科都有专业的辅导。',
- aft:['全科补习','小学老师任教','午餐和休息','温习和考试准备','可介绍校车（van）接送'],
+ aft:["小学老师全科补习", "功课辅导：解决作业难题", "课业复习：每日温习，加强弱项", "考试加强：考前复习与准备", "提供膳食：美味、营养丰富", "安心舒适的学习环境：安全、整洁、温馨", "可介绍校车（van）接送"],
  sampleNote2:'班级内容为示范文字——待温爱幼儿园确认。',
  campusKicker:'校园环境',campusTitle:'明亮、安全的成长空间',campusLead:'课室和学习空间的照片即将上传。',
  gal:['课室','阅读角','游乐区','美术室','用餐区','温习室'],
@@ -521,6 +537,7 @@ function render(lang){
   if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
  });
  $('#vals').innerHTML = t.vals.map(v => `<div><h3><i></i>${esc(v[0])}</h3><p>${esc(v[1])}</p></div>`).join('');
+ $('#hls').innerHTML = t.hl.map((h,i) => `<div><span class="n">${['A','B','C'][i]}</span><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p></div>`).join('');
  $('#progs').innerHTML = t.progs.map(p => `<div class="prog"><div class="age">${esc(p[1])}</div><h3>${esc(p[0])}</h3><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
  $('#aft').innerHTML = t.aft.map(o => `<li>${TICK}<span>${esc(o)}</span></li>`).join('');
  $('#cens').innerHTML = CENTRES.map(c => `<article class="cen"><div class="top"><div class="area">${esc(c.area)}</div><h3>${esc(c.name)}</h3><div class="tags">${c.units.map(u=>`<span>${esc(u[0]==='kg'?t.cKgOnly:t.cAcTag)}</span>`).join('')}</div></div><div class="units">${c.units.map(u=> u[0]==='kg'
