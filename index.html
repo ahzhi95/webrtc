@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /*
 VOICE: calm, assured, gracious — a school that earns a parent's trust at first glance.
@@ -60,6 +61,36 @@ nav a:hover{color:var(--ink);background:var(--tint-mint)}
 .langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .langs button{white-space:nowrap;font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--muted);min-height:38px;min-width:44px;padding:0 10px;border-radius:999px;cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--slate);color:#fff}
+
+/* ---- interaction ---- */
+header{transition:transform .35s ease,box-shadow .3s}
+header.scrolled{box-shadow:0 8px 24px -18px rgba(53,32,111,.45)}
+header.hide{transform:translateY(-100%)}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--brand);transform:scaleX(0);transition:transform .3s}
+nav a.on{color:var(--brand-d)}nav a.on::after{transform:scaleX(1)}
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .cen.rv.in:hover{transform:translateY(-3px)}
+.tabs button{transition:background .25s,color .25s,border-color .25s,transform .2s}
+.tabs button:hover{border-color:var(--brand-l);transform:translateY(-1px)}
+.tabp.slide-r{animation:slideR .45s cubic-bezier(.2,.8,.2,1)}.tabp.slide-l{animation:slideL .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.totop{position:fixed;right:24px;bottom:96px;z-index:29;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand-d);font-size:20px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(53,32,111,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:var(--tint-mint)}
+.mbar{display:none}
+@media (max-width:700px){
+ a.wa.wa-link{display:none}
+ .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none}
+ .mbar .loc{border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
+ .mbar .loc svg{width:18px;height:18px}
+ .mbar .go-wa{background:#25d366;color:#fff}.mbar .go-wa svg{width:22px;height:22px}
+ body{padding-bottom:76px}
+ .totop{right:16px;bottom:88px;width:42px;height:42px}
+}
+@media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none}.tabp.slide-r,.tabp.slide-l{animation:none}header.hide{transform:none}}
 /* hero */
 .hero{background:var(--deep);color:#f6f2e6;padding:clamp(48px,7vw,104px) max(5vw,18px);min-height:min(calc(100vh - 76px),820px);display:flex;align-items:center;position:relative;overflow:hidden}
 .hero .wrap{width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative}
@@ -414,6 +445,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
  </div>
 </footer>
 
+<button class="totop" type="button" aria-label="Back to top">↑</button>
+<div class="mbar"><a class="loc" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5 7 12.1 7 12.1s7-7.1 7-12.1c0-3.9-3.1-6.9-7-6.9Z" fill="#7E6CC9"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg><span data-t="mLoc">Our centres</span></a><a class="go-wa wa-link" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span data-t="waLabel">Book a school visit</span></a></div>
 <a class="wa wa-link" href="#contact" aria-label="WhatsApp"><span class="wa-i"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span><span class="wa-t" data-t="waLabel">Book a school visit</span><span class="dot" aria-hidden="true"></span></a>
 
 <script>
@@ -422,7 +455,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 const WHATSAPP = '60125591456'; // e.g. '60123456789' (country code, no + or spaces)
 
 const T = {
-en:{t1b:'KPM registered',t1:'Kindergartens · Ministry of Education',t2b:'JKM registered',t2:'After-school care · Social Welfare Dept.',t3b:'Age 3 to Primary 6',t3:'Kindergarten and after-school care',t4b:'Three centres',t4:'Simpang Ampat and Sungai Bakap',waLabel:'Book a school visit',hoursVal:'Mon – Fri, 7:30 AM – 6:00 PM',sKg:'Kindergarten',sKgD:'Ages 3–6 · KPM registered',sAc:'After-school care',sAcD:'Primary 1–6 · JKM registered',cDir:'Get directions',focus:'Key focus areas this year',pickLabel:'Find the centre nearest you:',footTag:'Learning with love and care · Where little ones shine',aftQuote:'Let Lovely House be your child\'s second home — a place to learn with peace of mind and grow up happy.',hl:[["Oxford English", "Phonics, reading and confident speaking, taught with the Oxford English programme."], ["STEM", "Simple science, building and problem-solving activities that spark curiosity."], ["Hands-on learning", "Children learn by doing — touching, making, sorting and exploring."]],hlKicker:'How we teach',heroBadge:'2027 enrolment now open',cAcTag:'After-school care',legalHead:'Lovely House is the brand name of',mapBtn:'See our centres',vCentres:'3 kindergartens and 2 after-school centres — see Our centres above',lCentres:'Centres',cBoth:'Kindergarten and after-school care',cKgOnly:'Kindergarten',cWa:'WhatsApp this centre',cMap:'Open in Google Maps',cAc:'Lovely House After-school Care',cKg:'Lovely House Kindergarten',cenLead:'Every centre shares the same teachers\' standards, curriculum and care. Choose the one closest to home.',cenTitle:'Three centres, one Lovely House family',cenKicker:'Our centres',nCentres:'Our centres',nAbout:'About',nProg:'Programmes',nCampus:'Campus',nAdm:'Admissions',nFaq:'FAQ',nContact:'Visit us',
+en:{mLoc:'Our centres',t1b:'KPM registered',t1:'Kindergartens · Ministry of Education',t2b:'JKM registered',t2:'After-school care · Social Welfare Dept.',t3b:'Age 3 to Primary 6',t3:'Kindergarten and after-school care',t4b:'Three centres',t4:'Simpang Ampat and Sungai Bakap',waLabel:'Book a school visit',hoursVal:'Mon – Fri, 7:30 AM – 6:00 PM',sKg:'Kindergarten',sKgD:'Ages 3–6 · KPM registered',sAc:'After-school care',sAcD:'Primary 1–6 · JKM registered',cDir:'Get directions',focus:'Key focus areas this year',pickLabel:'Find the centre nearest you:',footTag:'Learning with love and care · Where little ones shine',aftQuote:'Let Lovely House be your child\'s second home — a place to learn with peace of mind and grow up happy.',hl:[["Oxford English", "Phonics, reading and confident speaking, taught with the Oxford English programme."], ["STEM", "Simple science, building and problem-solving activities that spark curiosity."], ["Hands-on learning", "Children learn by doing — touching, making, sorting and exploring."]],hlKicker:'How we teach',heroBadge:'2027 enrolment now open',cAcTag:'After-school care',legalHead:'Lovely House is the brand name of',mapBtn:'See our centres',vCentres:'3 kindergartens and 2 after-school centres — see Our centres above',lCentres:'Centres',cBoth:'Kindergarten and after-school care',cKgOnly:'Kindergarten',cWa:'WhatsApp this centre',cMap:'Open in Google Maps',cAc:'Lovely House After-school Care',cKg:'Lovely House Kindergarten',cenLead:'Every centre shares the same teachers\' standards, curriculum and care. Choose the one closest to home.',cenTitle:'Three centres, one Lovely House family',cenKicker:'Our centres',nCentres:'Our centres',nAbout:'About',nProg:'Programmes',nCampus:'Campus',nAdm:'Admissions',nFaq:'FAQ',nContact:'Visit us',
  credKpm:'Kindergartens registered with the Ministry of Education (KPM)',credJkm:'After-school centres registered with the Social Welfare Department (JKM)',credJkmShort:'Registered with JKM',
  heroKicker:'Growing tomorrow\'s leaders',heroTitle:'Where little hearts are <em>held with care</em>',
  heroLead:'Lovely House runs three trilingual kindergartens for ages 3 to 6, and two after-school centres for Primary 1 to 6, in Simpang Ampat and Sungai Bakap.',
@@ -454,7 +487,7 @@ en:{t1b:'KPM registered',t1:'Kindergartens · Ministry of Education',t2b:'JKM re
  lAddr:'Address',lPhone:'Phone',lEmail:'Email',lHours:'Hours',lKpm:'KPM registration no.',lJkm:'JKM registration no.',tbc:'To be added',
  mapSoon:'Find each centre\'s address and Google Maps link under Our centres.',footLine:'3 kindergartens (age 3–6) and 2 after-school centres (Primary 1–6) in Simpang Ampat and Sungai Bakap, Penang.'},
 
-ms:{t1b:'Berdaftar KPM',t1:'Tadika · Kementerian Pendidikan',t2b:'Berdaftar JKM',t2:'Pusat jagaan · Jabatan Kebajikan Masyarakat',t3b:'Umur 3 hingga Tahun 6',t3:'Tadika dan pusat jagaan selepas sekolah',t4b:'Tiga pusat',t4:'Simpang Ampat dan Sungai Bakap',waLabel:'Tempah lawatan sekolah',hoursVal:'Isnin – Jumaat, 7:30 pagi – 6:00 petang',sKg:'Tadika',sKgD:'Umur 3–6 · Berdaftar dengan KPM',sAc:'Pusat jagaan selepas sekolah',sAcD:'Tahun 1–6 · Berdaftar dengan JKM',cDir:'Dapatkan arah',focus:'Fokus utama tahun ini',pickLabel:'Cari pusat yang paling dekat:',footTag:'Belajar dengan kasih sayang · Tempat si kecil bersinar',aftQuote:'Jadikan Lovely House rumah kedua anak anda — tempat belajar dengan tenang dan membesar dengan gembira.',hl:[["Oxford English", "Fonik, membaca dan bertutur dengan yakin, diajar melalui program Oxford English."], ["STEM", "Aktiviti sains, membina dan menyelesaikan masalah yang mudah untuk menyemai rasa ingin tahu."], ["Pembelajaran amali", "Kanak-kanak belajar dengan melakukan — menyentuh, membuat, menyusun dan meneroka."]],hlKicker:'Cara kami mengajar',heroBadge:'Pendaftaran 2027 kini dibuka',cAcTag:'Pusat jagaan',legalHead:'Lovely House ialah nama jenama bagi',mapBtn:'Lihat pusat kami',vCentres:'3 tadika dan 2 pusat jagaan — lihat Pusat kami di atas',lCentres:'Pusat',cBoth:'Tadika dan pusat jagaan selepas sekolah',cKgOnly:'Tadika',cWa:'WhatsApp pusat ini',cMap:'Buka di Google Maps',cAc:'Pusat Jagaan Lovely House',cKg:'Tadika Lovely House',cenLead:'Setiap pusat berkongsi standard guru, kurikulum dan penjagaan yang sama. Pilih yang paling dekat dengan rumah anda.',cenTitle:'Tiga pusat, satu keluarga Lovely House',cenKicker:'Pusat kami',nCentres:'Pusat kami',nAbout:'Tentang',nProg:'Program',nCampus:'Kampus',nAdm:'Pendaftaran',nFaq:'Soalan lazim',nContact:'Lawati kami',
+ms:{mLoc:'Pusat kami',t1b:'Berdaftar KPM',t1:'Tadika · Kementerian Pendidikan',t2b:'Berdaftar JKM',t2:'Pusat jagaan · Jabatan Kebajikan Masyarakat',t3b:'Umur 3 hingga Tahun 6',t3:'Tadika dan pusat jagaan selepas sekolah',t4b:'Tiga pusat',t4:'Simpang Ampat dan Sungai Bakap',waLabel:'Tempah lawatan sekolah',hoursVal:'Isnin – Jumaat, 7:30 pagi – 6:00 petang',sKg:'Tadika',sKgD:'Umur 3–6 · Berdaftar dengan KPM',sAc:'Pusat jagaan selepas sekolah',sAcD:'Tahun 1–6 · Berdaftar dengan JKM',cDir:'Dapatkan arah',focus:'Fokus utama tahun ini',pickLabel:'Cari pusat yang paling dekat:',footTag:'Belajar dengan kasih sayang · Tempat si kecil bersinar',aftQuote:'Jadikan Lovely House rumah kedua anak anda — tempat belajar dengan tenang dan membesar dengan gembira.',hl:[["Oxford English", "Fonik, membaca dan bertutur dengan yakin, diajar melalui program Oxford English."], ["STEM", "Aktiviti sains, membina dan menyelesaikan masalah yang mudah untuk menyemai rasa ingin tahu."], ["Pembelajaran amali", "Kanak-kanak belajar dengan melakukan — menyentuh, membuat, menyusun dan meneroka."]],hlKicker:'Cara kami mengajar',heroBadge:'Pendaftaran 2027 kini dibuka',cAcTag:'Pusat jagaan',legalHead:'Lovely House ialah nama jenama bagi',mapBtn:'Lihat pusat kami',vCentres:'3 tadika dan 2 pusat jagaan — lihat Pusat kami di atas',lCentres:'Pusat',cBoth:'Tadika dan pusat jagaan selepas sekolah',cKgOnly:'Tadika',cWa:'WhatsApp pusat ini',cMap:'Buka di Google Maps',cAc:'Pusat Jagaan Lovely House',cKg:'Tadika Lovely House',cenLead:'Setiap pusat berkongsi standard guru, kurikulum dan penjagaan yang sama. Pilih yang paling dekat dengan rumah anda.',cenTitle:'Tiga pusat, satu keluarga Lovely House',cenKicker:'Pusat kami',nCentres:'Pusat kami',nAbout:'Tentang',nProg:'Program',nCampus:'Kampus',nAdm:'Pendaftaran',nFaq:'Soalan lazim',nContact:'Lawati kami',
  credKpm:'Tadika berdaftar dengan Kementerian Pendidikan Malaysia (KPM)',credJkm:'Pusat jagaan berdaftar dengan Jabatan Kebajikan Masyarakat (JKM)',credJkmShort:'Berdaftar dengan JKM',
  heroKicker:'Membentuk pemimpin masa depan',heroTitle:'Tempat si kecil <em>dijaga dengan kasih sayang</em>',
  heroLead:'Lovely House mengendalikan tiga tadika tiga bahasa untuk kanak-kanak 3 hingga 6 tahun, dan dua pusat jagaan selepas sekolah untuk murid Tahun 1 hingga 6, di Simpang Ampat dan Sungai Bakap.',
@@ -486,7 +519,7 @@ ms:{t1b:'Berdaftar KPM',t1:'Tadika · Kementerian Pendidikan',t2b:'Berdaftar JKM
  lAddr:'Alamat',lPhone:'Telefon',lEmail:'E-mel',lHours:'Waktu operasi',lKpm:'No. pendaftaran KPM',lJkm:'No. pendaftaran JKM',tbc:'Akan ditambah',
  mapSoon:'Alamat dan pautan Google Maps setiap pusat ada di bahagian Pusat kami.',footLine:'3 tadika (umur 3–6) dan 2 pusat jagaan selepas sekolah (Tahun 1–6) di Simpang Ampat dan Sungai Bakap, Pulau Pinang.'},
 
-zh:{t1b:'教育部注册',t1:'幼儿园（KPM）',t2b:'福利部注册',t2:'安亲班（JKM）',t3b:'3 岁到六年级',t3:'幼儿园 + 安亲班',t4b:'三间分校',t4:'Simpang Ampat 和 Sungai Bakap',waLabel:'WhatsApp 预约参观',hoursVal:'星期一至五 · 7:30am – 6pm',sKg:'幼儿园',sKgD:'3–6 岁 · 教育部注册',sAc:'安亲班',sAcD:'一至六年级 · 福利部注册',cDir:'Google 地图导航',focus:'这一年的学习重点',pickLabel:'选择离您最近的分校：',footTag:'用爱与陪伴教育孩子 · Where little ones shine',aftQuote:'让温爱成为孩子安心学习、快乐成长的第二个家。',hl:[["Oxford 英文", "采用 Oxford 英文课程，打好拼音、阅读和口语基础。"], ["STEM", "简单的科学、建构和解决问题活动，激发孩子的好奇心。"], ["动手学习", "让孩子在动手中学习：摸一摸、做一做、分一分、探索一下。"]],hlKicker:'我们怎么教',heroBadge:'2027 年招生中',cAcTag:'安亲班',legalHead:'Lovely House 温爱 为以下注册公司的品牌',mapBtn:'查看分校',vCentres:'3 间幼儿园、2 间安亲班——详见上方"分校"',lCentres:'分校',cBoth:'幼儿园 + 安亲班',cKgOnly:'幼儿园',cWa:'WhatsApp 这间分校',cMap:'在 Google 地图打开',cAc:'Lovely House 温爱安亲班',cKg:'Lovely House 温爱幼儿园',cenLead:'每间分校都有同样的师资标准、课程和照顾。选离家最近的一间就好。',cenTitle:'三间分校，同一个温爱大家庭',cenKicker:'分校',nCentres:'分校',nAbout:'关于我们',nProg:'课程',nCampus:'校园',nAdm:'入学',nFaq:'常见问题',nContact:'参观我们',
+zh:{mLoc:'分校地址',t1b:'教育部注册',t1:'幼儿园（KPM）',t2b:'福利部注册',t2:'安亲班（JKM）',t3b:'3 岁到六年级',t3:'幼儿园 + 安亲班',t4b:'三间分校',t4:'Simpang Ampat 和 Sungai Bakap',waLabel:'WhatsApp 预约参观',hoursVal:'星期一至五 · 7:30am – 6pm',sKg:'幼儿园',sKgD:'3–6 岁 · 教育部注册',sAc:'安亲班',sAcD:'一至六年级 · 福利部注册',cDir:'Google 地图导航',focus:'这一年的学习重点',pickLabel:'选择离您最近的分校：',footTag:'用爱与陪伴教育孩子 · Where little ones shine',aftQuote:'让温爱成为孩子安心学习、快乐成长的第二个家。',hl:[["Oxford 英文", "采用 Oxford 英文课程，打好拼音、阅读和口语基础。"], ["STEM", "简单的科学、建构和解决问题活动，激发孩子的好奇心。"], ["动手学习", "让孩子在动手中学习：摸一摸、做一做、分一分、探索一下。"]],hlKicker:'我们怎么教',heroBadge:'2027 年招生中',cAcTag:'安亲班',legalHead:'Lovely House 温爱 为以下注册公司的品牌',mapBtn:'查看分校',vCentres:'3 间幼儿园、2 间安亲班——详见上方"分校"',lCentres:'分校',cBoth:'幼儿园 + 安亲班',cKgOnly:'幼儿园',cWa:'WhatsApp 这间分校',cMap:'在 Google 地图打开',cAc:'Lovely House 温爱安亲班',cKg:'Lovely House 温爱幼儿园',cenLead:'每间分校都有同样的师资标准、课程和照顾。选离家最近的一间就好。',cenTitle:'三间分校，同一个温爱大家庭',cenKicker:'分校',nCentres:'分校',nAbout:'关于我们',nProg:'课程',nCampus:'校园',nAdm:'入学',nFaq:'常见问题',nContact:'参观我们',
  credKpm:'幼儿园 · 教育部（KPM）注册',credJkm:'安亲班 · 社会福利部（JKM）注册',credJkmShort:'社会福利部（JKM）注册',
  heroKicker:'培育明日的领袖',heroTitle:'让小小心灵，<em>被温柔地守护</em>',
  heroLead:'温爱幼儿园设有三间三语幼儿园（3 至 6 岁），以及两间温爱安亲班（一至六年级），位于 Simpang Ampat 和 Sungai Bakap。',
@@ -553,7 +586,7 @@ function render(lang){
  $('#hls').innerHTML = t.hl.map((h,i) => `<div><span class="n">${['A','B','C'][i]}</span><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p></div>`).join('');
  const tabs = $('#ptabs');
  tabs.innerHTML = t.progs.map((p,i) => `<button role="tab" id="tab${i}" aria-controls="ppanel" aria-selected="${i===cur}" tabindex="${i===cur?0:-1}" data-i="${i}"><small>${esc(p[1])}</small><b>${esc(p[0])}</b></button>`).join('');
- const showTab = i => { cur = i; const p = t.progs[i];
+ const showTab = i => { const prev = cur; cur = i; const pn = $('#ppanel'); pn.classList.remove('slide-r','slide-l'); if (i !== prev) { void pn.offsetWidth; pn.classList.add(i > prev ? 'slide-r' : 'slide-l'); } const p = t.progs[i];
   tabs.querySelectorAll('button').forEach((b,k) => { b.setAttribute('aria-selected', k===i); b.tabIndex = k===i?0:-1; });
   $('#ppanel').setAttribute('aria-labelledby','tab'+i);
   $('#ppanel').innerHTML = `<div><div class="age">${esc(p[1])}</div><h3>${esc(p[0])}</h3><p>${esc(t.focus)}</p></div><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`; };
@@ -590,6 +623,32 @@ render(start);
   if (e.isIntersecting) dwell = setTimeout(() => { nudge(5000); loop = setInterval(() => nudge(4000), 8000); }, 3000);
   else { w.classList.remove('open'); }
  }, {threshold:0.35}).observe(document.getElementById('contact'));
+})();
+// ---- interaction ----
+const REV = '.band .head, #about .about > div:first-child, .principal, .hls > *, .vals > *, .tabs, .sess, .aft, .gal figure, .steps li, .faq, .cen, .cbar, .strip li';
+const rio = new IntersectionObserver(es => es.forEach(e => {
+ if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); rio.unobserve(e.target); }
+}), {rootMargin:'0px 0px -8% 0px'});
+function observeReveal(){
+ document.querySelectorAll(REV).forEach(el => {
+  if (el.classList.contains('rv')) return;
+  const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+  el.classList.add('rv'); el.style.setProperty('--d', (Math.min(sib,5) * 0.08) + 's'); rio.observe(el);
+ });
+}
+observeReveal();
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setTimeout(observeReveal, 0)));
+// header hide on scroll down, active nav
+(() => { const h = document.querySelector('header'), top = document.querySelector('.totop'); let last = scrollY;
+ addEventListener('scroll', () => { const y = scrollY;
+  h.classList.toggle('scrolled', y > 10);
+  h.classList.toggle('hide', y > 400 && y > last + 4 ? true : (y < last - 4 ? false : h.classList.contains('hide')));
+  top.classList.toggle('show', y > innerHeight * 1.2); last = y; }, {passive:true});
+ top.onclick = () => scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+ const links = [...document.querySelectorAll('nav a')];
+ const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }),
+  {rootMargin:'-45% 0px -50% 0px'});
+ document.querySelectorAll('section[id]').forEach(sec => navObs.observe(sec));
 })();
 </script>
 </body>
