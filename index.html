@@ -4,129 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lovely House Kindergarten</title>
-<meta name="description" content="Lovely House 温爱幼儿园 — a warm, trilingual kindergarten in Penang, Malaysia.">
+<meta name="description" content="Lovely House 温爱幼儿园 — a trilingual kindergarten (age 3–6) and after-school care centre (Primary 1–6) in Penang, Malaysia.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: warm and reassuring, but orderly — a school parents can trust.
-IDEA: the logo's rainbow heart rings; every section sits inside that embrace.
-PICTURE: a rainbow arch over a little schoolhouse with a heart window, on a mint hill.
-COLOUR and TYPE: logo palette — rose leads, cream and mint grounds, slate ink; Nunito + Noto Sans SC.
-LAYOUT: one-page school site — hero, why us, programmes, campus, contact, footer.
+VOICE: calm, assured, gracious — a school that earns a parent's trust at first glance.
+IDEA: the logo's embrace — a large hand holding a small one — as arched windows and soft rings.
+PICTURE: arched frames (hero, principal, campus) that hold the logo now and real photos later.
+COLOUR and TYPE: deep slate from the logo leads, white ground, rose accent, mint and blush tints; Fraunces + Nunito Sans, Noto Serif/Sans SC.
+LAYOUT: hero, credentials, about + principal, programmes, after-school, campus, admissions, FAQ, contact, footer.
 */
 :root{color-scheme:light dark;
---rose:#b5595a;--rose-l:#c76f6c;--cream:#faf2ad;--mint:#cbe2d1;--slate:#4f4c69;--gold:#f9c713;--orange:#de8332;
---bg:light-dark(#fffdf6,#23213a);--ink:light-dark(#2f2c45,#f5f0d6);--muted:light-dark(#5d5a75,#c9c5dd);
---card:light-dark(#ffffff,#2d2b47);--line:light-dark(#ece6cf,#3d3a5c);
---band-cream:light-dark(#fdf7cf,#2b2942);--band-mint:light-dark(#e3f0e7,#24352f);--deep:light-dark(#4f4c69,#16152a)}
+--slate:#4f4c69;--rose:#b5595a;--rose-l:#c76f6c;--cream:#faf2ad;--mint:#cbe2d1;--gold:#f9c713;
+--bg:light-dark(#ffffff,#1d1c2e);--ink:light-dark(#2b2940,#f3efe2);--muted:light-dark(#5f5c76,#c4c0d8);
+--line:light-dark(#e7e4ee,#34324d);--card:light-dark(#ffffff,#26253b);
+--tint-mint:light-dark(#eef5f0,#1f2b27);--tint-blush:light-dark(#f9efed,#2a2234);--deep:light-dark(#4f4c69,#16152a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-:lang(zh) body,html:lang(zh) body{font-family:"Noto Sans SC",Nunito,system-ui,sans-serif}
-h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .4em;font-weight:900}
-h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;font-weight:800}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito Sans","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html:lang(zh-Hans) body{font-family:"Noto Sans SC","Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-weight:500;line-height:1.1;text-wrap:balance;margin:0 0 .45em;letter-spacing:-.01em}
+html:lang(zh-Hans) :is(h1,h2,h3){font-family:"Noto Serif SC",Fraunces,serif;font-weight:600;letter-spacing:0;line-height:1.25}
+h1{font-size:clamp(38px,5.2vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:22px}
 p{margin:0 0 1em}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
-.cream{background:var(--band-cream)}.mint{background:var(--band-mint)}
-.kicker{color:var(--rose-l);font-weight:800;font-size:16px;margin-bottom:6px}
-.lead{font-size:19px;color:var(--muted);max-width:620px}
-.note{font-size:13px;color:var(--muted);margin-top:18px}
-/* header */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:18px;padding:10px max(5vw,18px);max-width:1280px;margin:0 auto;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand img{width:46px;height:46px}
-.brand b{display:block;font-size:19px;font-weight:900;line-height:1.1}
-.brand small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:var(--muted);font-weight:500}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px}
-nav a:hover{background:var(--band-mint)}
-.langs{display:flex;background:var(--band-cream);border-radius:999px;padding:4px;gap:2px}
-.langs button{font:inherit;font-size:14px;font-weight:800;border:0;background:none;color:var(--ink);min-height:36px;min-width:44px;padding:0 10px;border-radius:999px;cursor:pointer}
-.langs button[aria-pressed=true]{background:var(--rose);color:#fff}
-button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-/* hero */
-.hero{background:var(--band-cream);padding:clamp(36px,5vw,72px) max(5vw,18px) 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero-text{padding-bottom:clamp(36px,6vw,88px)}
-.hero h1 span{color:var(--rose)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .15s}
-.btn:active{transform:scale(.96)}
-.btn.primary{background:var(--rose);color:#fff;box-shadow:0 6px 0 #8f4243}
-.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
-.btn svg{width:20px;height:20px;flex:none}
-.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding:0;list-style:none;font-weight:700;font-size:15px;color:var(--muted)}
-.facts li{display:flex;align-items:center;gap:8px}
-.facts li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px var(--rose-l) inset}
-.scene{display:block;width:100%;height:auto;max-height:520px}
-@media (prefers-reduced-motion:no-preference){.cloud{animation:drift 14s ease-in-out infinite alternate}.cloud.b{animation-duration:18s}}
-@keyframes drift{to{transform:translateX(26px)}}
-.jkm{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--slate);border-radius:999px;padding:8px 18px 8px 10px;font-weight:800;font-size:15px;margin-bottom:22px;box-shadow:0 4px 0 rgba(79,76,105,.15)}
-.jkm svg{width:28px;height:28px;flex:none}
-/* rings divider */
-.rings{height:14px;background:linear-gradient(var(--rose-l) 0 33%,var(--cream) 33% 66%,var(--mint) 66%)}
-/* why us */
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:34px}
-.feat{background:var(--card);border-radius:24px;padding:26px 24px;border:1px solid var(--line)}
-.feat .ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
-.feat .ico svg{width:30px;height:30px}
-.feat p{color:var(--muted);margin:0;font-size:16px}
-/* programmes */
-.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:34px}
-.aft{margin-top:28px;background:var(--deep);color:#f5f0d6;border-radius:28px;padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 40px;align-items:center}
-.aft h3{font-size:clamp(24px,3vw,32px);color:#fff;margin:0 0 8px}
-.aft p{color:#e6e2f5;margin:0}
-.aft .kicker{color:#f3b3b0}
-.aft ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.aft li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
-@media(max-width:760px){.aft{grid-template-columns:minmax(0,1fr)}}
-.prog{background:var(--card);border-radius:28px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.prog .top{padding:22px 24px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.prog .age{font-weight:900;font-size:15px;background:var(--card);border-radius:999px;padding:4px 12px;white-space:nowrap}
-.prog .body{padding:4px 24px 26px}
-.prog ul{margin:0;padding-left:20px;color:var(--muted);font-size:16px}
-.prog li{margin:4px 0}
-.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.opts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
-/* campus */
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
-.ph{aspect-ratio:4/3;border-radius:24px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;position:relative;overflow:hidden;border:1px solid var(--line)}
-.ph svg{position:absolute;inset:0;width:100%;height:100%}
-.ph b{position:relative;font-size:14px;background:var(--card);align-self:flex-start;padding:6px 14px;border-radius:999px;font-size:15px}
-/* contact */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
-.info{background:var(--card);border-radius:28px;padding:clamp(22px,3vw,34px);border:1px solid var(--line)}
-.info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px}
-.info dt{font-weight:800}
-.info dd{margin:0;color:var(--muted)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.mintb{background:var(--tint-mint)}.blush{background:var(--tint-blush)}
+.kicker{color:var(--rose-l);font-weight:700;font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:2px;background:currentColor;flex:none}
+.lead{font-size:19px;color:var(--muted);max-width:640px}
+.note{font-size:13px;color:var(--muted);margin-top:20px}
 .blank{font-style:italic;opacity:.75}
-.visit{background:var(--deep);color:#fdf7cf;border-radius:28px;padding:clamp(26px,4vw,44px);position:relative;overflow:hidden}
-.visit h2{color:#fff}
-.visit p{color:#e6e2f5}
-.visit .heart{position:absolute;right:-40px;bottom:-50px;width:220px;opacity:.9}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:44px}
+.head .lead,.head h2{margin:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:1300px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:48px;height:48px}
+.brand b{display:block;font-family:Fraunces,serif;font-weight:600;font-size:21px;line-height:1.1}
+.brand small{display:block;font-family:"Noto Serif SC",serif;font-size:14px;color:var(--muted);letter-spacing:.12em}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--muted)}
+nav a:hover{color:var(--ink);background:var(--tint-mint)}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.langs button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--muted);min-height:38px;min-width:44px;padding:0 10px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--slate);color:#fff}
+/* hero */
+.hero{background:var(--deep);color:#f6f2e6;padding:clamp(44px,6vw,88px) max(5vw,18px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative}
+.hero h1{color:#fff}.hero h1 em{font-style:italic;color:#f2b9b6}
+html:lang(zh-Hans) .hero h1 em{font-style:normal}
+.hero .lead{color:#dcd8ec}
+.hero .kicker{color:#f2b9b6}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.creds li{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;font-weight:700}
+.creds svg{width:24px;height:24px;flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--rose);color:#fff}
+.btn.primary:hover{background:#a14c4d}
+.btn.line{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn.line:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:20px;height:20px;flex:none}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--tint-blush);margin:0}
+.arch.frame{box-shadow:0 0 0 10px rgba(250,242,173,.16),0 0 0 22px rgba(203,226,209,.10)}
+.arch .ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 10%,#fffaf0 0,#f8ecea 55%,#eadfe9 100%)}
+.arch .ph img{width:58%;height:auto;filter:drop-shadow(0 18px 24px rgba(79,76,105,.25))}
+.arch figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;font-size:13px;color:#5f5c76;text-align:center;background:linear-gradient(transparent,rgba(255,255,255,.85))}
+.hero .arch{max-width:420px;justify-self:center;width:100%}
+.halo{position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 60px rgba(255,255,255,.025),0 0 0 120px rgba(255,255,255,.02)}
+/* credentials strip */
+.strip{border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}
+.strip ul{list-style:none;margin:0 auto;padding:0;max-width:1200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip li{padding:26px 20px;border-left:1px solid var(--line)}
+.strip li:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-family:Fraunces,"Noto Serif SC",serif;font-weight:500;font-size:21px;line-height:1.2;margin-bottom:4px}
+.strip span{font-size:15px;color:var(--muted)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;margin-top:30px}
+.vals h3{font-size:19px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.vals h3 i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--rose-l);box-shadow:0 0 0 4px var(--tint-blush)}
+.vals p{font-size:16px;color:var(--muted);margin:0}
+.principal{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:start}
+.principal .arch{aspect-ratio:3/4}
+.principal .arch .ph img{width:70%}
+.quote{font-family:Fraunces,"Noto Serif SC",serif;font-size:clamp(20px,2vw,24px);line-height:1.45;font-style:italic;margin:0 0 18px}
+html:lang(zh-Hans) .quote{font-style:normal}
+.sig b{display:block}.sig span{color:var(--muted);font-size:15px}
+/* programmes */
+.progs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.prog{padding:28px 24px 30px 0;border-right:1px solid var(--line)}
+.prog+.prog{padding-left:24px}.prog:last-child{border-right:0}
+.prog .age{font-size:14px;font-weight:700;color:var(--rose-l)}
+.prog h3{font-size:30px;margin:4px 0 14px}
+.prog ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:16px}
+.prog li{padding:7px 0;border-top:1px dashed var(--line)}
+.sess{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.sess span{border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px;background:var(--card)}
+.aft{margin-top:56px;background:var(--deep);color:#f3efe2;border-radius:32px;padding:clamp(28px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
+.aft h2{color:#fff}.aft p{color:#dcd8ec}.aft .kicker{color:#f2b9b6}
+.aft ul{list-style:none;margin:0;padding:0;align-self:center}
+.aft li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:17px}
+.aft li:last-child{border-bottom:0}
+.aft li svg{width:22px;height:22px;flex:none;margin-top:3px}
+.reg{display:inline-flex;align-items:center;gap:9px;margin-top:6px;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px 6px 8px}
+.reg svg{width:22px;height:22px;flex:none}
+/* campus */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.gal figure{margin:0}
+.gal .arch{aspect-ratio:1/1}
+.gal .cap{margin-top:12px;font-family:Fraunces,"Noto Serif SC",serif;font-size:19px}
+/* admissions */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--slate);color:#fff;font-family:Fraunces,serif;font-size:21px;margin-bottom:16px}
+.steps h3{font-size:20px;margin-bottom:6px}.steps p{font-size:16px;color:var(--muted);margin:0}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Fraunces,serif;font-size:28px;line-height:1;color:var(--rose-l);flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:0 0 22px;max-width:620px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:stretch}
+.info dl{margin:26px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px}
+.info dt{font-weight:700}.info dd{margin:0;color:var(--muted)}
+.map{border-radius:28px;background:var(--card);border:1px solid var(--line);min-height:340px;display:grid;place-items:center;text-align:center;padding:28px;color:var(--muted);position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.map p{position:relative;margin:120px 0 0;font-weight:700;max-width:280px;background:var(--card);padding:8px 14px;border-radius:12px}
 /* footer */
-footer{background:var(--deep);color:#e6e2f5;padding:36px max(5vw,18px);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
-/* floating whatsapp */
-.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.18);transition:transform .15s}
-.wa:hover{transform:scale(1.06)}.wa svg{width:34px;height:34px}
-@media (max-width:860px){
- .hero .wrap,.contact{grid-template-columns:minmax(0,1fr)}
- .hero-text{padding-bottom:0}
- .scene{max-height:330px;margin-top:-24px}
+footer{background:var(--deep);color:#dcd8ec;padding:48px max(5vw,18px) 40px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+footer .fb{display:flex;gap:14px;align-items:center}
+footer img{width:52px;height:52px}
+footer b{font-family:Fraunces,"Noto Serif SC",serif;font-weight:500;font-size:22px;color:#fff;display:block}
+footer ul{list-style:none;margin:0;padding:0}footer li{padding:3px 0}
+footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:14px;opacity:.8}
+/* whatsapp */
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .15s}
+.wa:hover{transform:scale(1.06)}.wa svg{width:32px;height:32px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:1060px){nav{display:none}}
+@media (max-width:980px){
+ .progs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .prog:nth-child(2){border-right:0}
+ .prog:nth-child(3){padding-left:0}
+ .prog:nth-child(n+3){border-top:1px solid var(--line)}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .strip li:nth-child(3){border-left:0;padding-left:0}
+ .strip li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:820px){
+ .hero .wrap,.about,.aft,.faq,.contact,.head,footer .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .arch{max-width:280px}
  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
- nav{display:none}
 }
 @media (max-width:600px){
- .brand b{font-size:17px}.brand img{width:40px;height:40px}
+ .brand b{font-size:18px}.brand img{width:40px;height:40px}.bar{gap:10px}
+ .progs,.steps,.vals{grid-template-columns:minmax(0,1fr)}
+ .prog,.prog+.prog,.prog:nth-child(3){padding:22px 0;border-right:0;border-top:1px solid var(--line)}
+ .strip li,.strip li:first-child,.strip li:nth-child(3){padding:18px 12px 18px 0}
+ .strip li:nth-child(even){padding-left:14px}
+ .strip b{font-size:18px}
+ .principal{grid-template-columns:minmax(0,1fr)}.principal .arch{max-width:140px}
+ .gal{gap:14px}.gal .cap{font-size:16px}
  .info dl{grid-template-columns:minmax(0,1fr);gap:2px}.info dd{margin-bottom:12px}
+ .map{min-height:260px}
 }
 </style>
 </head>
@@ -135,10 +190,12 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
  <div class="bar">
   <a class="brand" href="#top"><img src="assets/logo.png" alt="Lovely House logo"><span><b>Lovely House</b><small>温爱幼儿园</small></span></a>
   <nav>
-   <a href="#about" data-t="navAbout">About us</a>
-   <a href="#programmes" data-t="navProg">Programmes</a>
-   <a href="#campus" data-t="navCampus">Campus</a>
-   <a href="#contact" data-t="navContact">Contact</a>
+   <a href="#about" data-t="nAbout">About</a>
+   <a href="#programmes" data-t="nProg">Programmes</a>
+   <a href="#campus" data-t="nCampus">Campus</a>
+   <a href="#admissions" data-t="nAdm">Admissions</a>
+   <a href="#faq" data-t="nFaq">FAQ</a>
+   <a href="#contact" data-t="nContact">Contact</a>
   </nav>
   <div class="langs" role="group" aria-label="Language">
    <button data-lang="en" aria-pressed="true">EN</button>
@@ -150,121 +207,141 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
 
 <main id="top">
 <section class="hero">
+ <div class="halo" aria-hidden="true"></div>
  <div class="wrap">
-  <div class="hero-text">
-   <div class="jkm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3.2v6.1c0 5-3.4 8.9-8 10.7-4.6-1.8-8-5.7-8-10.7V5.2Z" fill="#4f4c69"/><path d="M8 12.2l2.7 2.7L16.3 9" fill="none" stroke="#f9c713" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="jkm">Registered with the Department of Social Welfare (JKM)</span></div>
-   <div class="kicker" data-t="heroKicker">Kindergarten in Penang</div>
-   <h1 data-t="heroTitle" data-html>A warm home where <span>little hearts</span> grow</h1>
-   <p class="lead" data-t="heroLead">At Lovely House, every child is known by name, cared for with patience, and encouraged to learn through play — in English, Bahasa Melayu and Mandarin.</p>
+  <div>
+   <ul class="creds">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#faf2ad"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4f4c69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credKpm">Kindergarten registered with the Ministry of Education (KPM)</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#cbe2d1"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4f4c69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credJkm">After-school care registered with the Social Welfare Department (JKM)</span></li>
+   </ul>
+   <div class="kicker" data-t="heroKicker">Kindergarten and after-school care in Penang</div>
+   <h1 data-t="heroTitle" data-html>Where little hearts are <em>held with care</em></h1>
+   <p class="lead" data-t="heroLead">A trilingual kindergarten for ages 3 to 6, and after-school care for Primary 1 to 6 — taught with patience, warmth and high standards.</p>
    <div class="btns">
     <a class="btn primary wa-link" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span data-t="ctaVisit">Book a school visit</span></a>
-    <a class="btn ghost" href="#programmes" data-t="ctaProg">See our programmes</a>
+    <a class="btn line" href="#programmes" data-t="ctaProg">Our programmes</a>
    </div>
-   <ul class="facts">
-    <li data-t="fact1">Kindergarten, age 3–6</li>
-    <li data-t="fact2">After-school care, Primary 1–6</li>
-    <li data-t="fact3">Trilingual classes</li>
-   </ul>
   </div>
-  <svg class="scene" viewBox="0 30 600 470" role="img" aria-label="Illustration: a little schoolhouse with a heart window under a rainbow">
-   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf7cf" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
-    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d27b78"/><stop offset="1" stop-color="#b5595a"/></linearGradient>
-    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7ebdd"/><stop offset="1" stop-color="#b3d4bf"/></linearGradient>
-    <path id="hrt" d="M0 -6C-4 -16 -20 -14 -20 -2C-20 8 -6 16 0 22C6 16 20 8 20 -2C20 -14 4 -16 0 -6Z"/>
-   </defs>
-   <circle cx="500" cy="92" r="40" fill="#f9c713"/><circle cx="500" cy="92" r="54" fill="#f9c713" opacity=".18"/>
-   <g fill="none" stroke-width="30">
-    <path d="M60 470A240 240 0 0 1 540 470" stroke="#c76f6c"/>
-    <path d="M90 470A210 210 0 0 1 510 470" stroke="#faf2ad"/>
-    <path d="M120 470A180 180 0 0 1 480 470" stroke="#cbe2d1"/>
-   </g>
-   <g class="cloud" fill="#fff"><ellipse cx="120" cy="110" rx="46" ry="20"/><ellipse cx="150" cy="96" rx="30" ry="22"/><ellipse cx="96" cy="100" rx="22" ry="16"/></g>
-   <g class="cloud b" fill="#fff" opacity=".9"><ellipse cx="380" cy="60" rx="34" ry="14"/><ellipse cx="400" cy="50" rx="22" ry="16"/></g>
-   <path d="M0 430C120 380 230 400 310 420S500 410 600 380V500H0Z" fill="url(#hill)"/>
-   <!-- schoolhouse -->
-   <rect x="196" y="282" width="210" height="166" rx="6" fill="#fffaf0"/>
-   <rect x="196" y="282" width="40" height="166" fill="#f3ead2"/>
-   <path d="M178 292L301 196L424 292Z" fill="url(#roof)"/>
-   <path d="M178 292L301 196L310 203L196 292Z" fill="#e39592"/>
-   <rect x="262" y="226" width="16" height="10" fill="none"/>
-   <g transform="translate(301 252) scale(1.05)"><use href="#hrt" fill="#4f4c69"/><use href="#hrt" fill="#f9c713" transform="scale(.55) translate(0 2)"/></g>
-   <rect x="276" y="362" width="50" height="86" rx="25" fill="#4f4c69"/>
-   <circle cx="314" cy="408" r="4" fill="#f9c713"/>
-   <rect x="216" y="318" width="44" height="40" rx="8" fill="#cbe2d1" stroke="#4f4c69" stroke-width="4"/>
-   <rect x="342" y="318" width="44" height="40" rx="8" fill="#cbe2d1" stroke="#4f4c69" stroke-width="4"/>
-   <path d="M238 318v40M216 338h44M364 318v40M342 338h44" stroke="#4f4c69" stroke-width="3"/>
-   <rect x="186" y="444" width="230" height="10" rx="5" fill="#9fc4ad"/>
-   <!-- trees -->
-   <g><rect x="108" y="382" width="12" height="56" rx="5" fill="#8a6a55"/><circle cx="114" cy="370" r="34" fill="#9fc8ae"/><circle cx="102" cy="360" r="16" fill="#bfdcc8"/></g>
-   <g><rect x="476" y="396" width="10" height="44" rx="4" fill="#8a6a55"/><circle cx="481" cy="386" r="26" fill="#9fc8ae"/><circle cx="472" cy="378" r="12" fill="#bfdcc8"/></g>
-   <!-- flowers -->
-   <g fill="#c76f6c"><circle cx="160" cy="456" r="6"/><circle cx="440" cy="452" r="6"/><circle cx="520" cy="462" r="5"/></g>
-   <g fill="#f9c713"><circle cx="160" cy="456" r="2.4"/><circle cx="440" cy="452" r="2.4"/><circle cx="520" cy="462" r="2"/></g>
-  </svg>
+  <figure class="arch frame"><div class="ph"><img src="assets/logo.png" alt=""></div><figcaption data-t="photoSoon">School photo coming soon</figcaption></figure>
  </div>
 </section>
-<div class="rings" aria-hidden="true"></div>
+
+<div class="strip">
+ <ul>
+  <li><b data-t="s1b">Age 3 to 6</b><span data-t="s1">Nursery, K1, K2 and K3</span></li>
+  <li><b data-t="s2b">Primary 1 to 6</b><span data-t="s2">After-school care and tuition</span></li>
+  <li><b data-t="s3b">Three languages</b><span data-t="s3">English, Bahasa Melayu, Mandarin</span></li>
+  <li><b data-t="s4b">Qualified teachers</b><span data-t="s4">Tuition by primary school teachers</span></li>
+ </ul>
+</div>
 
 <section class="band" id="about">
- <div class="wrap">
-  <div class="kicker" data-t="aboutKicker">Why Lovely House</div>
-  <h2 data-t="aboutTitle">Love first, learning always</h2>
-  <p class="lead" data-t="aboutLead">Our name in Chinese, 温爱, means "warm love". It is how we care for every child, and the starting point for everything they learn with us.</p>
-  <div class="grid4" id="feats"></div>
-  <p class="note" data-t="sampleNote">Sample text — to be replaced with Lovely House's own details.</p>
+ <div class="wrap about">
+  <div>
+   <div class="kicker" data-t="aboutKicker">About Lovely House</div>
+   <h2 data-t="aboutTitle">Love first, learning always</h2>
+   <p class="lead" data-t="aboutLead">Our Chinese name, 温爱, means "warm love".</p>
+   <div class="vals" id="vals"></div>
+  </div>
+  <div class="principal">
+   <figure class="arch"><div class="ph"><img src="assets/logo.png" alt=""></div></figure>
+   <div>
+    <div class="kicker" data-t="prinKicker">A word from our principal</div>
+    <p class="quote" data-t="prinQuote"></p>
+    <div class="sig"><b class="blank" data-t="prinName">Principal's name — to be added</b><span data-t="prinRole">Principal, Lovely House</span></div>
+    <p class="note" data-t="sampleNote">Sample text — to be replaced with Lovely House's own words.</p>
+   </div>
+  </div>
  </div>
 </section>
 
-<section class="band mint" id="programmes">
+<section class="band mintb" id="programmes">
  <div class="wrap">
-  <div class="kicker" data-t="progKicker">Programmes</div>
-  <h2 data-t="progTitle">A class for every stage</h2>
-  <p class="lead" data-t="progLead">Our kindergarten classes follow the national preschool curriculum, taught through stories, songs, hands-on activities and outdoor play.</p>
+  <div class="head">
+   <div><div class="kicker" data-t="progKicker">Kindergarten programmes</div><h2 data-t="progTitle">A class for every stage, age 3 to 6</h2></div>
+   <p class="lead" data-t="progLead"></p>
+  </div>
   <div class="progs" id="progs"></div>
-  <div class="opts" id="opts"></div>
-  <div class="aft"><div><div class="kicker" data-t="aftKicker">After-school care</div><h3 data-t="aftTitle">Primary 1 to 6</h3><p data-t="aftLead"></p></div><ul id="aft"></ul></div>
-  <p class="note" data-t="sampleNote">Sample text — to be replaced with Lovely House's own details.</p>
+  <div class="sess"><span data-t="half">Half day</span><span data-t="full">Full day</span></div>
+
+  <div class="aft">
+   <div>
+    <div class="kicker" data-t="aftKicker">After-school care</div>
+    <h2 data-t="aftTitle">Primary 1 to 6</h2>
+    <p data-t="aftLead"></p>
+    <div class="reg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#cbe2d1"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#4f4c69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="credJkmShort">Registered with JKM</span></div>
+   </div>
+   <ul id="aft"></ul>
+  </div>
+  <p class="note" data-t="sampleNote2">Class details are sample text — to be confirmed by Lovely House.</p>
  </div>
 </section>
 
-<section class="band cream" id="campus">
+<section class="band" id="campus">
  <div class="wrap">
-  <div class="kicker" data-t="campusKicker">Our campus</div>
-  <h2 data-t="campusTitle">Bright, safe spaces to explore</h2>
-  <p class="lead" data-t="campusLead">Photos of our classrooms and play areas are coming soon.</p>
+  <div class="head">
+   <div><div class="kicker" data-t="campusKicker">Our campus</div><h2 data-t="campusTitle">Bright, safe spaces to grow</h2></div>
+   <p class="lead" data-t="campusLead"></p>
+  </div>
   <div class="gal" id="gal"></div>
  </div>
 </section>
 
-<section class="band" id="contact">
+<section class="band blush" id="admissions">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="kicker" data-t="admKicker">Admissions</div><h2 data-t="admTitle">Joining Lovely House</h2></div>
+   <p class="lead" data-t="admLead"></p>
+  </div>
+  <ol class="steps" id="steps"></ol>
+  <div class="btns"><a class="btn primary wa-link" href="#contact"><span data-t="ctaEnquire">Enquire on WhatsApp</span></a></div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap faq">
+  <div>
+   <div class="kicker" data-t="faqKicker">FAQ</div>
+   <h2 data-t="faqTitle">Questions parents ask</h2>
+   <p class="lead" data-t="faqLead"></p>
+  </div>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<section class="band mintb" id="contact">
  <div class="wrap contact">
   <div class="info">
-   <div class="kicker" data-t="contactKicker">Contact us</div>
-   <h2 data-t="contactTitle">We'd love to meet you</h2>
+   <div class="kicker" data-t="contactKicker">Contact</div>
+   <h2 data-t="contactTitle">Come and visit us</h2>
+   <p class="lead" data-t="contactLead"></p>
    <dl>
     <dt data-t="lAddr">Address</dt><dd class="blank" data-t="tbc">To be added</dd>
     <dt data-t="lPhone">Phone</dt><dd class="blank" data-t="tbc">To be added</dd>
     <dt>WhatsApp</dt><dd class="blank" data-t="tbc">To be added</dd>
     <dt data-t="lEmail">Email</dt><dd class="blank" data-t="tbc">To be added</dd>
     <dt data-t="lHours">Hours</dt><dd class="blank" data-t="tbc">To be added</dd>
+    <dt data-t="lKpm">KPM registration no.</dt><dd class="blank" data-t="tbc">To be added</dd>
     <dt data-t="lJkm">JKM registration no.</dt><dd class="blank" data-t="tbc">To be added</dd>
    </dl>
-  </div>
-  <div class="visit">
-   <h2 data-t="visitTitle">Come and see us</h2>
-   <p data-t="visitLead">The best way to choose a kindergarten is to visit. Message us on WhatsApp to book a tour — your child is welcome to come along and play.</p>
    <div class="btns"><a class="btn primary wa-link" href="#contact"><span data-t="ctaVisit">Book a school visit</span></a></div>
-   <svg class="heart" viewBox="-24 -20 48 46" aria-hidden="true"><path d="M0 -6C-4 -16 -20 -14 -20 -2C-20 8 -6 16 0 22C6 16 20 8 20 -2C20 -14 4 -16 0 -6Z" fill="none" stroke="#c76f6c" stroke-width="3"/><path d="M0 -6C-4 -16 -20 -14 -20 -2C-20 8 -6 16 0 22C6 16 20 8 20 -2C20 -14 4 -16 0 -6Z" fill="none" stroke="#faf2ad" stroke-width="3" transform="scale(.82)"/><path d="M0 -6C-4 -16 -20 -14 -20 -2C-20 8 -6 16 0 22C6 16 20 8 20 -2C20 -14 4 -16 0 -6Z" fill="none" stroke="#cbe2d1" stroke-width="3" transform="scale(.64)"/></svg>
   </div>
+  <div class="map"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#cbe2d1" stroke-width="12" fill="none"><path d="M-10 80h420M-10 210h420M90-10v320M290-10v320"/><path d="M-10 290 410 10" stroke-width="7"/></g><path d="M200 96c-17 0-30 13-30 29 0 21 30 50 30 50s30-29 30-50c0-16-13-29-30-29Z" fill="#b5595a"/><circle cx="200" cy="125" r="10" fill="#fff"/></svg><p data-t="mapSoon">Google Map will appear here once the address is added.</p></div>
  </div>
 </section>
 </main>
 
 <footer>
  <div class="wrap">
-  <div><img src="assets/logo.png" alt=""><b>Lovely House 温爱幼儿园</b><div data-t="jkm" style="margin-top:6px;font-size:14px;opacity:.85">Registered with the Department of Social Welfare (JKM)</div></div>
-  <div>© <span id="yr"></span> Lovely House · www.lovelyhouse.com.my</div>
+  <div>
+   <div class="fb"><img src="assets/logo.png" alt=""><div><b>Lovely House</b><span style="font-family:'Noto Serif SC',serif">温爱幼儿园</span></div></div>
+   <p style="margin:16px 0 0" data-t="footLine"></p>
+  </div>
+  <ul>
+   <li data-t="credKpm">Kindergarten registered with the Ministry of Education (KPM)</li>
+   <li data-t="credJkm">After-school care registered with the Social Welfare Department (JKM)</li>
+  </ul>
+  <div class="copy">© <span id="yr"></span> Lovely House · www.lovelyhouse.com.my</div>
  </div>
 </footer>
 
@@ -276,86 +353,118 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
 const WHATSAPP = ''; // e.g. '60123456789' (country code, no + or spaces)
 
 const T = {
-en:{navAbout:'About us',navProg:'Programmes',navCampus:'Campus',navContact:'Contact',
- heroKicker:'Kindergarten in Penang',heroTitle:'A warm home where <span>little hearts</span> grow',
- heroLead:'At Lovely House, every child is known by name, cared for with patience, and encouraged to learn through play — in English, Bahasa Melayu and Mandarin.',
- ctaVisit:'Book a school visit',ctaProg:'See our programmes',fact1:'Kindergarten, age 3–6',fact2:'After-school care, Primary 1–6',fact3:'Trilingual classes',
- aboutKicker:'Why Lovely House',aboutTitle:'Love first, learning always',
- aboutLead:'Our name in Chinese, 温爱, means "warm love". It is how we care for every child, and the starting point for everything they learn with us.',
- sampleNote:'Sample text — to be replaced with Lovely House\'s own details.',
- progKicker:'Programmes',progTitle:'A class for every stage',progLead:'Our kindergarten classes follow the national preschool curriculum, taught through stories, songs, hands-on activities and outdoor play.',
- campusKicker:'Our campus',campusTitle:'Bright, safe spaces to explore',campusLead:'Photos of our classrooms and play areas are coming soon.',
- contactKicker:'Contact us',contactTitle:'We\'d love to meet you',lAddr:'Address',lPhone:'Phone',lEmail:'Email',lHours:'Hours',lJkm:'JKM registration no.',jkm:'Registered with the Department of Social Welfare (JKM)',tbc:'To be added',
- visitTitle:'Come and see us',visitLead:'The best way to choose a kindergarten is to visit. Message us on WhatsApp to book a tour — your child is welcome to come along and play.',
- feats:[['Trilingual from day one','Children hear and use English, Bahasa Melayu and Mandarin every day, naturally.'],
-  ['Small, caring classes','Fewer children per teacher means more attention, more patience and more smiles.'],
-  ['Learning through play','Stories, music, art and hands-on activities build curiosity and confidence.'],
-  ['Safe and healthy','A clean, secure campus with nutritious meals and a calm daily routine.']],
- progs:[['Nursery','Age 3',['Gentle first days at school','Songs, stories and sensory play','Self-help skills and making friends']],
+en:{nAbout:'About',nProg:'Programmes',nCampus:'Campus',nAdm:'Admissions',nFaq:'FAQ',nContact:'Contact',
+ credKpm:'Kindergarten registered with the Ministry of Education (KPM)',credJkm:'After-school care registered with the Social Welfare Department (JKM)',credJkmShort:'Registered with JKM',
+ heroKicker:'Kindergarten and after-school care in Penang',heroTitle:'Where little hearts are <em>held with care</em>',
+ heroLead:'A trilingual kindergarten for ages 3 to 6, and after-school care for Primary 1 to 6 — taught with patience, warmth and high standards.',
+ ctaVisit:'Book a school visit',ctaProg:'Our programmes',ctaEnquire:'Enquire on WhatsApp',photoSoon:'School photo coming soon',
+ s1b:'Age 3 to 6',s1:'Nursery, K1, K2 and K3',s2b:'Primary 1 to 6',s2:'After-school care and tuition',s3b:'Three languages',s3:'English, Bahasa Melayu, Mandarin',s4b:'Qualified teachers',s4:'Tuition by primary school teachers',
+ aboutKicker:'About Lovely House',aboutTitle:'Love first, learning always',
+ aboutLead:'Our Chinese name, 温爱, means "warm love". Our logo shows a large hand holding a small one — the promise we make to every family: we will guide your child, gently and with care.',
+ vals:[['Warmth','Every child is known by name and cared for with patience.'],['Three languages','English, Bahasa Melayu and Mandarin, used naturally every day.'],['Learning through play','Curiosity and confidence grow from stories, music and hands-on work.'],['Partnership','We keep parents close, and work hand in hand with every family.']],
+ prinKicker:'A word from our principal',prinQuote:'"Every child who walks through our door should feel safe, loved and capable. We work hand in hand with every family to give them all three."',
+ prinName:'Principal\'s name — to be added',prinRole:'Principal, Lovely House',sampleNote:'Sample text — to be replaced with Lovely House\'s own words.',
+ progKicker:'Kindergarten programmes',progTitle:'A class for every stage, age 3 to 6',progLead:'Our kindergarten follows the national preschool curriculum, taught through stories, songs, hands-on activities and play.',
+ progs:[['Nursery','Age 3',['Gentle first days at school','Songs, stories and sensory play','Self-help skills and friendship']],
   ['K1','Age 4',['Early reading and phonics','Counting and number play','Speaking in three languages']],
-  ['K2','Age 5',['Reading and writing simple sentences','Maths, science and projects','Confidence to share and present']],
-  ['K3','Age 6',['Reading, writing and maths readiness','Good habits for independent work','Ready and confident for Primary 1']]],
- opts:['Half day','Full day'],
+  ['K2','Age 5',['Reading and writing sentences','Maths, science and projects','Confidence to share and present']],
+  ['K3','Age 6',['Reading, writing and maths readiness','Habits for independent work','Ready for Primary 1']]],
+ half:'Half day',full:'Full day',
  aftKicker:'After-school care',aftTitle:'Primary 1 to 6',aftLead:'A safe, caring place after school. Our tutors are primary school teachers, so children get real help with every subject.',
  aft:['Full-subject tuition','Taught by primary school teachers','Lunch and rest','Revision and exam preparation','Van transport can be arranged'],
- gal:['Classrooms','Reading corner','Play area','Art and craft','Dining area','Nap room']},
-ms:{navAbout:'Tentang kami',navProg:'Program',navCampus:'Kampus',navContact:'Hubungi',
- heroKicker:'Tadika di Pulau Pinang',heroTitle:'Rumah yang hangat untuk <span>si kecil</span> membesar',
- heroLead:'Di Lovely House, setiap kanak-kanak dikenali dengan nama, dijaga dengan penuh sabar, dan digalakkan belajar melalui bermain — dalam Bahasa Inggeris, Bahasa Melayu dan Mandarin.',
- ctaVisit:'Tempah lawatan sekolah',ctaProg:'Lihat program kami',fact1:'Tadika, umur 3–6',fact2:'Jagaan selepas sekolah, Tahun 1–6',fact3:'Kelas tiga bahasa',
- aboutKicker:'Mengapa Lovely House',aboutTitle:'Kasih sayang dahulu, pembelajaran sentiasa',
- aboutLead:'Nama Cina kami, 温爱, bermaksud "kasih sayang yang hangat". Begitulah cara kami menjaga setiap kanak-kanak, dan dari situlah bermulanya segala yang mereka pelajari bersama kami.',
- sampleNote:'Teks contoh — akan diganti dengan maklumat sebenar Lovely House.',
- progKicker:'Program',progTitle:'Kelas untuk setiap peringkat',progLead:'Kelas tadika kami mengikut Kurikulum Standard Prasekolah Kebangsaan, diajar melalui cerita, lagu, aktiviti amali dan permainan luar.',
- campusKicker:'Kampus kami',campusTitle:'Ruang yang ceria dan selamat untuk meneroka',campusLead:'Gambar bilik darjah dan kawasan permainan kami akan dikongsi tidak lama lagi.',
- contactKicker:'Hubungi kami',contactTitle:'Kami ingin berjumpa anda',lAddr:'Alamat',lPhone:'Telefon',lEmail:'E-mel',lHours:'Waktu operasi',lJkm:'No. pendaftaran JKM',jkm:'Berdaftar dengan Jabatan Kebajikan Masyarakat (JKM)',tbc:'Akan ditambah',
- visitTitle:'Datanglah melawat',visitLead:'Cara terbaik memilih tadika ialah dengan melawatnya. Hantar mesej WhatsApp untuk menempah lawatan — anak anda juga dialu-alukan untuk datang bermain.',
- feats:[['Tiga bahasa sejak hari pertama','Kanak-kanak mendengar dan menggunakan Bahasa Inggeris, Bahasa Melayu dan Mandarin setiap hari secara semula jadi.'],
-  ['Kelas kecil yang penyayang','Bilangan murid yang kecil bagi setiap guru bermakna lebih perhatian, lebih kesabaran dan lebih senyuman.'],
-  ['Belajar melalui bermain','Cerita, muzik, seni dan aktiviti amali membina rasa ingin tahu dan keyakinan diri.'],
-  ['Selamat dan sihat','Kampus yang bersih dan selamat, makanan berkhasiat dan rutin harian yang tenang.']],
+ sampleNote2:'Class details are sample text — to be confirmed by Lovely House.',
+ campusKicker:'Our campus',campusTitle:'Bright, safe spaces to grow',campusLead:'Photos of our classrooms and learning spaces are coming soon.',
+ gal:['Classrooms','Reading corner','Play area','Art room','Dining area','Study room'],
+ admKicker:'Admissions',admTitle:'Joining Lovely House',admLead:'Four simple steps, and we will guide you through each one.',
+ steps:[['Say hello','Send us a WhatsApp message with your child\'s age.'],['Visit the school','Meet our teachers and see the classrooms.'],['Register','Complete the registration form and choose a class.'],['First day','We help your child settle in, gently and at their own pace.']],
+ faqKicker:'FAQ',faqTitle:'Questions parents ask',faqLead:'Can\'t find your answer? Send us a WhatsApp message — we\'re happy to help.',
+ faqs:[['What ages do you take?','Our kindergarten is for children aged 3 to 6 (Nursery, K1, K2 and K3). Our after-school care is for Primary 1 to 6 pupils.'],
+  ['Are you registered?','Yes. Our kindergarten is registered with the Ministry of Education (KPM), and our after-school care is registered with the Social Welfare Department (JKM).'],
+  ['Which languages do you teach in?','Children learn in English, Bahasa Melayu and Mandarin.'],
+  ['Who teaches the after-school tuition?','Tuition covers all subjects and is taught by primary school teachers.'],
+  ['Do you provide transport?','We do not run our own school transport, but we can introduce trusted van operators.'],
+  ['What are the fees?','Fees depend on the class and session. Please WhatsApp us and we will send you the latest fee schedule.'],
+  ['Can we visit before enrolling?','Of course. Message us to book a visit — your child is welcome to come along.']],
+ contactKicker:'Contact',contactTitle:'Come and visit us',contactLead:'The best way to choose a school is to see it. Message us to book a visit — your child is welcome to come along.',
+ lAddr:'Address',lPhone:'Phone',lEmail:'Email',lHours:'Hours',lKpm:'KPM registration no.',lJkm:'JKM registration no.',tbc:'To be added',
+ mapSoon:'Google Map will appear here once the address is added.',footLine:'Kindergarten (age 3–6) and after-school care (Primary 1–6), Penang.'},
+
+ms:{nAbout:'Tentang',nProg:'Program',nCampus:'Kampus',nAdm:'Pendaftaran',nFaq:'Soalan lazim',nContact:'Hubungi',
+ credKpm:'Tadika berdaftar dengan Kementerian Pendidikan Malaysia (KPM)',credJkm:'Pusat jagaan berdaftar dengan Jabatan Kebajikan Masyarakat (JKM)',credJkmShort:'Berdaftar dengan JKM',
+ heroKicker:'Tadika dan pusat jagaan selepas sekolah di Pulau Pinang',heroTitle:'Tempat si kecil <em>dijaga dengan kasih sayang</em>',
+ heroLead:'Tadika tiga bahasa untuk kanak-kanak 3 hingga 6 tahun, dan pusat jagaan selepas sekolah untuk murid Tahun 1 hingga 6 — dengan kesabaran, kemesraan dan standard yang tinggi.',
+ ctaVisit:'Tempah lawatan sekolah',ctaProg:'Program kami',ctaEnquire:'Tanya melalui WhatsApp',photoSoon:'Gambar sekolah akan dikongsi',
+ s1b:'Umur 3 hingga 6',s1:'Nursery, K1, K2 dan K3',s2b:'Tahun 1 hingga 6',s2:'Jagaan dan tuisyen selepas sekolah',s3b:'Tiga bahasa',s3:'Bahasa Inggeris, Bahasa Melayu, Mandarin',s4b:'Guru berkelayakan',s4:'Tuisyen oleh guru sekolah rendah',
+ aboutKicker:'Tentang Lovely House',aboutTitle:'Kasih sayang dahulu, pembelajaran sentiasa',
+ aboutLead:'Nama Cina kami, 温爱, bermaksud "kasih sayang yang hangat". Logo kami menunjukkan tangan besar memegang tangan kecil — janji kami kepada setiap keluarga: kami akan membimbing anak anda dengan lembut dan penuh perhatian.',
+ vals:[['Kemesraan','Setiap kanak-kanak dikenali dengan nama dan dijaga dengan sabar.'],['Tiga bahasa','Bahasa Inggeris, Bahasa Melayu dan Mandarin digunakan setiap hari.'],['Belajar melalui bermain','Rasa ingin tahu dan keyakinan tumbuh melalui cerita, muzik dan aktiviti amali.'],['Kerjasama','Kami sentiasa rapat dengan ibu bapa dan bekerjasama dengan setiap keluarga.']],
+ prinKicker:'Kata-kata pengetua',prinQuote:'"Setiap kanak-kanak yang melangkah masuk ke sekolah kami harus berasa selamat, disayangi dan mampu. Kami bekerjasama dengan setiap keluarga untuk memberikan ketiga-tiganya."',
+ prinName:'Nama pengetua — akan ditambah',prinRole:'Pengetua, Lovely House',sampleNote:'Teks contoh — akan diganti dengan kata-kata sebenar Lovely House.',
+ progKicker:'Program tadika',progTitle:'Kelas untuk setiap peringkat, umur 3 hingga 6',progLead:'Tadika kami mengikut Kurikulum Standard Prasekolah Kebangsaan, diajar melalui cerita, lagu, aktiviti amali dan permainan.',
  progs:[['Nursery','Umur 3',['Hari pertama ke sekolah dengan lembut','Lagu, cerita dan permainan deria','Kemahiran urus diri dan berkawan']],
   ['K1','Umur 4',['Asas membaca dan fonik','Mengira dan bermain nombor','Bertutur dalam tiga bahasa']],
-  ['K2','Umur 5',['Membaca dan menulis ayat mudah','Matematik, sains dan projek','Yakin berkongsi dan membentang']],
-  ['K3','Umur 6',['Persediaan membaca, menulis dan matematik','Tabiat baik untuk belajar berdikari','Bersedia dan yakin ke Tahun 1']]],
- opts:['Separuh hari','Sehari penuh'],
+  ['K2','Umur 5',['Membaca dan menulis ayat','Matematik, sains dan projek','Yakin berkongsi dan membentang']],
+  ['K3','Umur 6',['Persediaan membaca, menulis dan matematik','Tabiat belajar berdikari','Bersedia ke Tahun 1']]],
+ half:'Separuh hari',full:'Sehari penuh',
  aftKicker:'Pusat jagaan selepas sekolah',aftTitle:'Tahun 1 hingga 6',aftLead:'Tempat yang selamat dan penyayang selepas waktu sekolah. Tutor kami ialah guru sekolah rendah, jadi anak mendapat bimbingan sebenar untuk setiap subjek.',
  aft:['Tuisyen semua subjek','Diajar oleh guru sekolah rendah','Makan tengah hari dan rehat','Ulang kaji dan persediaan peperiksaan','Pengangkutan van boleh diatur'],
- gal:['Bilik darjah','Sudut bacaan','Kawasan permainan','Seni dan kraf','Ruang makan','Bilik tidur']},
-zh:{navAbout:'关于我们',navProg:'课程',navCampus:'校园环境',navContact:'联系我们',
- heroKicker:'槟城幼儿园',heroTitle:'让<span>小小心灵</span>温暖成长的家',
- heroLead:'在温爱幼儿园，老师叫得出每个孩子的名字，用耐心陪伴他们，鼓励他们在游戏中学习——用英文、马来文和华文。',
- ctaVisit:'预约参观学校',ctaProg:'了解我们的课程',fact1:'幼儿园 3–6 岁',fact2:'安亲班 一至六年级',fact3:'三语教学',
- aboutKicker:'为什么选择温爱',aboutTitle:'以爱为先，学习不停',
- aboutLead:'"温爱"代表温暖的爱。这是我们照顾每个孩子的方式，也是孩子在这里学习的起点。',
- sampleNote:'示范文字——之后会换成温爱幼儿园的真实资料。',
- progKicker:'课程',progTitle:'每个阶段，都有适合的班级',progLead:'幼儿园各班级依照国家学前教育课程标准，通过故事、儿歌、动手活动和户外游戏来教学。',
- campusKicker:'校园环境',campusTitle:'明亮、安全的探索空间',campusLead:'课室和游乐区的照片即将上传。',
- contactKicker:'联系我们',contactTitle:'期待与您见面',lAddr:'地址',lPhone:'电话',lEmail:'电邮',lHours:'上课时间',lJkm:'福利部注册编号',jkm:'马来西亚社会福利部（JKM）注册认证',tbc:'待补充',
- visitTitle:'欢迎来参观',visitLead:'选幼儿园，最好的方法就是亲自来看看。WhatsApp 我们预约参观时间，欢迎带孩子一起来玩。',
- feats:[['从第一天起三语学习','孩子每天自然地听、说英文、马来文和华文。'],
-  ['小班制，用心照顾','每位老师照顾的孩子更少，就有更多关注、更多耐心、更多笑容。'],
-  ['在游戏中学习','故事、音乐、美术和动手活动，培养好奇心和自信心。'],
-  ['安全又健康','干净安全的校园、营养均衡的餐点，以及稳定的日常作息。']],
+ sampleNote2:'Butiran kelas ialah teks contoh — akan disahkan oleh Lovely House.',
+ campusKicker:'Kampus kami',campusTitle:'Ruang yang ceria dan selamat untuk membesar',campusLead:'Gambar bilik darjah dan ruang pembelajaran kami akan dikongsi tidak lama lagi.',
+ gal:['Bilik darjah','Sudut bacaan','Kawasan permainan','Bilik seni','Ruang makan','Bilik belajar'],
+ admKicker:'Pendaftaran',admTitle:'Menyertai Lovely House',admLead:'Empat langkah mudah, dan kami akan membimbing anda di setiap langkah.',
+ steps:[['Hubungi kami','Hantar mesej WhatsApp dengan umur anak anda.'],['Lawati sekolah','Berjumpa guru kami dan lihat bilik darjah.'],['Daftar','Lengkapkan borang pendaftaran dan pilih kelas.'],['Hari pertama','Kami bantu anak anda menyesuaikan diri, perlahan-lahan.']],
+ faqKicker:'Soalan lazim',faqTitle:'Soalan ibu bapa',faqLead:'Tidak jumpa jawapan anda? Hantar mesej WhatsApp — kami sedia membantu.',
+ faqs:[['Berapakah umur yang diterima?','Tadika kami untuk kanak-kanak berumur 3 hingga 6 tahun (Nursery, K1, K2 dan K3). Pusat jagaan selepas sekolah untuk murid Tahun 1 hingga 6.'],
+  ['Adakah anda berdaftar?','Ya. Tadika kami berdaftar dengan Kementerian Pendidikan Malaysia (KPM), dan pusat jagaan selepas sekolah kami berdaftar dengan Jabatan Kebajikan Masyarakat (JKM).'],
+  ['Apakah bahasa pengantar?','Kanak-kanak belajar dalam Bahasa Inggeris, Bahasa Melayu dan Mandarin.'],
+  ['Siapakah yang mengajar tuisyen?','Tuisyen merangkumi semua subjek dan diajar oleh guru sekolah rendah.'],
+  ['Adakah pengangkutan disediakan?','Kami tidak menyediakan pengangkutan sendiri, tetapi kami boleh memperkenalkan pengusaha van yang dipercayai.'],
+  ['Berapakah yuran?','Yuran bergantung pada kelas dan sesi. Sila WhatsApp kami untuk jadual yuran terkini.'],
+  ['Bolehkah kami melawat sebelum mendaftar?','Sudah tentu. Hantar mesej untuk menempah lawatan — anak anda juga dialu-alukan.']],
+ contactKicker:'Hubungi',contactTitle:'Datanglah melawat kami',contactLead:'Cara terbaik memilih sekolah ialah dengan melihatnya sendiri. Hantar mesej untuk menempah lawatan — anak anda juga dialu-alukan.',
+ lAddr:'Alamat',lPhone:'Telefon',lEmail:'E-mel',lHours:'Waktu operasi',lKpm:'No. pendaftaran KPM',lJkm:'No. pendaftaran JKM',tbc:'Akan ditambah',
+ mapSoon:'Peta Google akan dipaparkan di sini selepas alamat ditambah.',footLine:'Tadika (umur 3–6) dan pusat jagaan selepas sekolah (Tahun 1–6), Pulau Pinang.'},
+
+zh:{nAbout:'关于我们',nProg:'课程',nCampus:'校园',nAdm:'入学',nFaq:'常见问题',nContact:'联系我们',
+ credKpm:'幼儿园 · 教育部（KPM）注册',credJkm:'安亲班 · 社会福利部（JKM）注册',credJkmShort:'社会福利部（JKM）注册',
+ heroKicker:'槟城幼儿园 · 安亲班',heroTitle:'让小小心灵，<em>被温柔地守护</em>',
+ heroLead:'三语幼儿园（3 至 6 岁）及安亲班（一至六年级）。以耐心、温暖和高标准，陪伴每个孩子成长。',
+ ctaVisit:'预约参观学校',ctaProg:'了解课程',ctaEnquire:'WhatsApp 询问',photoSoon:'学校照片即将上传',
+ s1b:'3 至 6 岁',s1:'Nursery、K1、K2、K3',s2b:'一至六年级',s2:'安亲班及全科补习',s3b:'三语教学',s3:'英文、马来文、华文',s4b:'专业师资',s4:'由小学老师任教补习',
+ aboutKicker:'关于温爱',aboutTitle:'以爱为先，学习不停',
+ aboutLead:'"温爱"代表温暖的爱。我们的 Logo 是一只大手牵着一只小手——这是我们对每个家庭的承诺：用心、温柔地引导您的孩子。',
+ vals:[['温暖','老师叫得出每个孩子的名字，用耐心照顾每一位。'],['三语环境','每天自然地使用英文、马来文和华文。'],['在游戏中学习','从故事、音乐和动手活动中，培养好奇心和自信。'],['家校合作','与家长保持密切沟通，携手陪伴孩子成长。']],
+ prinKicker:'园长的话',prinQuote:'"每一个走进我们校门的孩子，都应该感到安全、被爱、有能力。我们与每个家庭携手，给孩子这三样东西。"',
+ prinName:'园长姓名——待补充',prinRole:'温爱幼儿园 园长',sampleNote:'示范文字——之后会换成温爱幼儿园自己的话。',
+ progKicker:'幼儿园课程',progTitle:'每个阶段，都有适合的班级',progLead:'幼儿园依照国家学前教育课程标准，通过故事、儿歌、动手活动和游戏来教学。',
  progs:[['Nursery','3 岁',['温和地开始上学的第一步','儿歌、故事和感官游戏','生活自理，学习交朋友']],
   ['K1','4 岁',['阅读和拼音启蒙','数数和数字游戏','用三种语言表达自己']],
-  ['K2','5 岁',['读写简单句子','数学、科学和专题活动','自信地分享和表达']],
-  ['K3','6 岁',['读、写、数学的入学准备','培养独立学习的好习惯','自信地升上一年级']]],
- opts:['半日班','全日班'],
+  ['K2','5 岁',['读写句子','数学、科学和专题活动','自信地分享和表达']],
+  ['K3','6 岁',['读、写、数学的入学准备','培养独立学习的习惯','准备好升上一年级']]],
+ half:'半日班',full:'全日班',
  aftKicker:'安亲班',aftTitle:'一年级至六年级',aftLead:'放学后安全、温暖的去处。由小学老师亲自教导，每一科都有专业的辅导。',
  aft:['全科补习','小学老师任教','午餐和休息','温习和考试准备','可介绍校车（van）接送'],
- gal:['课室','阅读角','游乐区','美术手工','用餐区','午睡室']}
+ sampleNote2:'班级内容为示范文字——待温爱幼儿园确认。',
+ campusKicker:'校园环境',campusTitle:'明亮、安全的成长空间',campusLead:'课室和学习空间的照片即将上传。',
+ gal:['课室','阅读角','游乐区','美术室','用餐区','温习室'],
+ admKicker:'入学',admTitle:'加入温爱大家庭',admLead:'简单四个步骤，每一步我们都会陪您完成。',
+ steps:[['联系我们','WhatsApp 告诉我们孩子的年龄。'],['参观学校','认识老师，看看课室环境。'],['报名','填写报名表，选择班级。'],['第一天上学','我们会温柔地陪孩子慢慢适应。']],
+ faqKicker:'常见问题',faqTitle:'家长常问的问题',faqLead:'找不到答案？WhatsApp 我们，我们很乐意为您解答。',
+ faqs:[['收几岁的孩子？','幼儿园收 3 至 6 岁的孩子（Nursery、K1、K2、K3）。安亲班收一至六年级的小学生。'],
+  ['学校有注册吗？','有。幼儿园在教育部（KPM）注册，安亲班在社会福利部（JKM）注册。'],
+  ['用什么语言教学？','孩子用英文、马来文和华文学习。'],
+  ['安亲班由谁教？','安亲班提供全科补习，由小学老师任教。'],
+  ['有校车接送吗？','学校本身没有校车，但我们可以介绍可靠的校车（van）。'],
+  ['学费多少？','学费按班级和时段而定。请 WhatsApp 我们，我们会发最新的收费表给您。'],
+  ['报名前可以先参观吗？','当然可以。WhatsApp 我们预约参观，欢迎带孩子一起来。']],
+ contactKicker:'联系我们',contactTitle:'欢迎来参观',contactLead:'选学校，最好的方法就是亲自来看看。WhatsApp 我们预约参观，欢迎带孩子一起来。',
+ lAddr:'地址',lPhone:'电话',lEmail:'电邮',lHours:'上课时间',lKpm:'教育部注册编号',lJkm:'福利部注册编号',tbc:'待补充',
+ mapSoon:'补上地址后，这里会显示 Google 地图。',footLine:'槟城幼儿园（3–6 岁）及安亲班（一至六年级）。'}
 };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ICONS = [
- ['#faf2ad','<path d="M4 6h10v7H8l-4 3Z" fill="#c76f6c"/><path d="M10 15h7l3 3V9h-4" fill="none" stroke="#4f4c69" stroke-width="2" stroke-linejoin="round"/>'],
- ['#cbe2d1','<circle cx="8" cy="8" r="3" fill="#4f4c69"/><circle cx="16" cy="9" r="2.5" fill="#c76f6c"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5Z" fill="#4f4c69"/><path d="M12 19c.3-2.6 2-4 4-4s3.8 1.4 4 4Z" fill="#c76f6c"/>'],
- ['#f6d9d6','<rect x="4" y="4" width="7" height="7" rx="2" fill="#f9c713"/><circle cx="16.5" cy="7.5" r="3.5" fill="#c76f6c"/><path d="M4 20l3.5-6 3.5 6Z" fill="#4f4c69"/><rect x="13" y="13" width="7" height="7" rx="3.5" fill="#9fc8ae"/>'],
- ['#e7e4f3','<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z" fill="#4f4c69"/><path d="M12 9.5c-.8-2-4-1.6-4 .7 0 2 2.4 3.4 4 4.8 1.6-1.4 4-2.8 4-4.8 0-2.3-3.2-2.7-4-.7Z" fill="#c76f6c"/>']];
-const PROG_COL = ['#faf2ad','#f6d9d6','#cbe2d1','#e7e4f3'];
-const GAL = [['#faf2ad','#c76f6c'],['#cbe2d1','#4f4c69'],['#f6d9d6','#f9c713'],['#e7e4f3','#c76f6c'],['#fdf0d8','#9fc8ae'],['#cbe2d1','#c76f6c']];
-
+const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(250,242,173,.18)"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#faf2ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const GAL = ['#f9efed','#eef5f0','#fbf6d6','#efedf6','#f9efed','#eef5f0'];
 const $ = s => document.querySelector(s);
 const waHref = lang => {
  if (!WHATSAPP) return '#contact';
@@ -371,11 +480,12 @@ function render(lang){
   const v = t[el.dataset.t]; if (v == null) return;
   if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
  });
- $('#feats').innerHTML = t.feats.map((f,i) => `<div class="feat"><div class="ico" style="background:${ICONS[i][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i][1]}</svg></div><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join('');
- $('#progs').innerHTML = t.progs.map((p,i) => `<div class="prog"><div class="top" style="background:${PROG_COL[i]};color:#2f2c45"><h3 style="margin:0">${esc(p[0])}</h3><span class="age" style="background:#fff">${esc(p[1])}</span></div><div class="body"><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
- $('#aft').innerHTML = t.aft.map(o => `<li>${esc(o)}</li>`).join('');
- $('#opts').innerHTML = t.opts.map(o => `<span>${esc(o)}</span>`).join('');
- $('#gal').innerHTML = t.gal.map((g,i) => `<div class="ph" style="background:${GAL[i][0]}"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="128" cy="26" r="12" fill="${GAL[i][1]}" opacity=".55"/><path d="M0 92 46 52l30 26 22-16 62 46v12H0Z" fill="${GAL[i][1]}" opacity=".35"/><path d="M0 104l40-24 40 22 30-14 50 24v8H0Z" fill="${GAL[i][1]}" opacity=".5"/></svg><b>${esc(g)}</b></div>`).join('');
+ $('#vals').innerHTML = t.vals.map(v => `<div><h3><i></i>${esc(v[0])}</h3><p>${esc(v[1])}</p></div>`).join('');
+ $('#progs').innerHTML = t.progs.map(p => `<div class="prog"><div class="age">${esc(p[1])}</div><h3>${esc(p[0])}</h3><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ $('#aft').innerHTML = t.aft.map(o => `<li>${TICK}<span>${esc(o)}</span></li>`).join('');
+ $('#gal').innerHTML = t.gal.map((g,i) => `<figure><div class="arch"><div class="ph" style="background:${GAL[i]}"><img src="assets/logo.png" alt="" style="width:34%;opacity:.45;filter:none"></div></div><figcaption class="cap">${esc(g)}</figcaption></figure>`).join('');
+ $('#steps').innerHTML = t.steps.map(s => `<li><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('');
+ $('#faqs').innerHTML = t.faqs.map((f,i) => `<details${i===0?' open':''}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
  document.querySelectorAll('.wa-link').forEach(a => {
   a.href = waHref(lang);
   if (WHATSAPP) { a.target = '_blank'; a.rel = 'noopener'; }
