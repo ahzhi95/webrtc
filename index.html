@@ -15,7 +15,7 @@ VOICE: warm and reassuring, but orderly — a school parents can trust.
 IDEA: the logo's rainbow heart rings; every section sits inside that embrace.
 PICTURE: a rainbow arch over a little schoolhouse with a heart window, on a mint hill.
 COLOUR and TYPE: logo palette — rose leads, cream and mint grounds, slate ink; Nunito + Noto Sans SC.
-LAYOUT: one-page school site — hero, why us, programmes, a day, campus, contact, footer.
+LAYOUT: one-page school site — hero, why us, programmes, campus, contact, footer.
 */
 :root{color-scheme:light dark;
 --rose:#b5595a;--rose-l:#c76f6c;--cream:#faf2ad;--mint:#cbe2d1;--slate:#4f4c69;--gold:#f9c713;--orange:#de8332;
@@ -92,12 +92,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .prog li{margin:4px 0}
 .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .opts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
-/* day */
-.day{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
-.sched{list-style:none;margin:0;padding:0;border-left:4px dotted var(--rose-l)}
-.sched li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:12px 0 12px 22px;position:relative}
-.sched li::before{content:"";position:absolute;left:-11px;top:19px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--mint)}
-.sched time{font-weight:900;white-space:nowrap;color:var(--rose)}
 /* campus */
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
 .ph{aspect-ratio:4/3;border-radius:24px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;position:relative;overflow:hidden;border:1px solid var(--line)}
@@ -122,7 +116,7 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.18);transition:transform .15s}
 .wa:hover{transform:scale(1.06)}.wa svg{width:34px;height:34px}
 @media (max-width:860px){
- .hero .wrap,.day,.contact{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.contact{grid-template-columns:minmax(0,1fr)}
  .hero-text{padding-bottom:0}
  .scene{max-height:330px;margin-top:-24px}
  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -141,7 +135,6 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
   <nav>
    <a href="#about" data-t="navAbout">About us</a>
    <a href="#programmes" data-t="navProg">Programmes</a>
-   <a href="#day" data-t="navDay">A day with us</a>
    <a href="#campus" data-t="navCampus">Campus</a>
    <a href="#contact" data-t="navContact">Contact</a>
   </nav>
@@ -232,18 +225,6 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
  </div>
 </section>
 
-<section class="band" id="day">
- <div class="wrap day">
-  <div>
-   <div class="kicker" data-t="dayKicker">A day with us</div>
-   <h2 data-t="dayTitle">Calm routines, happy days</h2>
-   <p class="lead" data-t="dayLead">Young children feel safe when they know what comes next. Here is what a typical full day looks like.</p>
-   <p class="note" data-t="sampleNote">Sample text — to be replaced with Lovely House's own details.</p>
-  </div>
-  <ol class="sched" id="sched"></ol>
- </div>
-</section>
-
 <section class="band cream" id="campus">
  <div class="wrap">
   <div class="kicker" data-t="campusKicker">Our campus</div>
@@ -291,7 +272,7 @@ footer img{width:40px;height:40px;vertical-align:middle;margin-right:10px}
 const WHATSAPP = ''; // e.g. '60123456789' (country code, no + or spaces)
 
 const T = {
-en:{navAbout:'About us',navProg:'Programmes',navDay:'A day with us',navCampus:'Campus',navContact:'Contact',
+en:{navAbout:'About us',navProg:'Programmes',navCampus:'Campus',navContact:'Contact',
  heroKicker:'Kindergarten in Penang',heroTitle:'A warm home where <span>little hearts</span> grow',
  heroLead:'At Lovely House, every child is known by name, cared for with patience, and encouraged to learn through play — in English, Bahasa Melayu and Mandarin.',
  ctaVisit:'Book a school visit',ctaProg:'See our programmes',fact1:'Kindergarten, age 3–6',fact2:'After-school care, Primary 1–6',fact3:'Trilingual classes',
@@ -299,7 +280,6 @@ en:{navAbout:'About us',navProg:'Programmes',navDay:'A day with us',navCampus:'C
  aboutLead:'Our name in Chinese, 温爱, means "warm love". It is how we care for every child, and the starting point for everything they learn with us.',
  sampleNote:'Sample text — to be replaced with Lovely House\'s own details.',
  progKicker:'Programmes',progTitle:'A class for every stage',progLead:'Our kindergarten classes follow the national preschool curriculum, taught through stories, songs, hands-on activities and outdoor play.',
- dayKicker:'A day with us',dayTitle:'Calm routines, happy days',dayLead:'Young children feel safe when they know what comes next. Here is what a typical full day looks like.',
  campusKicker:'Our campus',campusTitle:'Bright, safe spaces to explore',campusLead:'Photos of our classrooms and play areas are coming soon.',
  contactKicker:'Contact us',contactTitle:'We\'d love to meet you',lAddr:'Address',lPhone:'Phone',lEmail:'Email',lHours:'Hours',tbc:'To be added',
  visitTitle:'Come and see us',visitLead:'The best way to choose a kindergarten is to visit. Message us on WhatsApp to book a tour — your child is welcome to come along and play.',
@@ -312,11 +292,10 @@ en:{navAbout:'About us',navProg:'Programmes',navDay:'A day with us',navCampus:'C
   ['K2','Age 5',['Reading and writing simple sentences','Maths, science and projects','Confidence to share and present']],
   ['K3','Age 6',['Reading, writing and maths readiness','Good habits for independent work','Ready and confident for Primary 1']]],
  opts:['Half day','Full day'],
- aftKicker:'After-school care',aftTitle:'Primary 1 to 6',aftLead:'A safe, caring place after school, where homework gets done and children are looked after until parents arrive.',
- aft:['Pick-up from school','Lunch and rest','Homework guidance','Revision and exam preparation','Cared for until home time'],
- sched:[['7:30','Arrival and free play'],['8:30','Morning circle and songs'],['9:00','Language and literacy'],['10:00','Healthy snack'],['10:30','Outdoor play'],['11:15','Maths, art or music'],['12:00','Lunch'],['12:45','Nap and quiet time'],['15:00','Tea break and storytime'],['15:30','Activity clubs and play'],['17:00','Home time']],
+ aftKicker:'After-school care',aftTitle:'Primary 1 to 6',aftLead:'A safe, caring place after school. Our tutors are primary school teachers, so children get real help with every subject.',
+ aft:['Full-subject tuition','Taught by primary school teachers','Lunch and rest','Revision and exam preparation','Van transport can be arranged'],
  gal:['Classrooms','Reading corner','Play area','Art and craft','Dining area','Nap room']},
-ms:{navAbout:'Tentang kami',navProg:'Program',navDay:'Sehari bersama kami',navCampus:'Kampus',navContact:'Hubungi',
+ms:{navAbout:'Tentang kami',navProg:'Program',navCampus:'Kampus',navContact:'Hubungi',
  heroKicker:'Tadika di Pulau Pinang',heroTitle:'Rumah yang hangat untuk <span>si kecil</span> membesar',
  heroLead:'Di Lovely House, setiap kanak-kanak dikenali dengan nama, dijaga dengan penuh sabar, dan digalakkan belajar melalui bermain — dalam Bahasa Inggeris, Bahasa Melayu dan Mandarin.',
  ctaVisit:'Tempah lawatan sekolah',ctaProg:'Lihat program kami',fact1:'Tadika, umur 3–6',fact2:'Jagaan selepas sekolah, Tahun 1–6',fact3:'Kelas tiga bahasa',
@@ -324,7 +303,6 @@ ms:{navAbout:'Tentang kami',navProg:'Program',navDay:'Sehari bersama kami',navCa
  aboutLead:'Nama Cina kami, 温爱, bermaksud "kasih sayang yang hangat". Begitulah cara kami menjaga setiap kanak-kanak, dan dari situlah bermulanya segala yang mereka pelajari bersama kami.',
  sampleNote:'Teks contoh — akan diganti dengan maklumat sebenar Lovely House.',
  progKicker:'Program',progTitle:'Kelas untuk setiap peringkat',progLead:'Kelas tadika kami mengikut Kurikulum Standard Prasekolah Kebangsaan, diajar melalui cerita, lagu, aktiviti amali dan permainan luar.',
- dayKicker:'Sehari bersama kami',dayTitle:'Rutin yang tenang, hari yang ceria',dayLead:'Kanak-kanak berasa selamat apabila mereka tahu apa yang akan berlaku seterusnya. Inilah contoh hari penuh di sekolah kami.',
  campusKicker:'Kampus kami',campusTitle:'Ruang yang ceria dan selamat untuk meneroka',campusLead:'Gambar bilik darjah dan kawasan permainan kami akan dikongsi tidak lama lagi.',
  contactKicker:'Hubungi kami',contactTitle:'Kami ingin berjumpa anda',lAddr:'Alamat',lPhone:'Telefon',lEmail:'E-mel',lHours:'Waktu operasi',tbc:'Akan ditambah',
  visitTitle:'Datanglah melawat',visitLead:'Cara terbaik memilih tadika ialah dengan melawatnya. Hantar mesej WhatsApp untuk menempah lawatan — anak anda juga dialu-alukan untuk datang bermain.',
@@ -337,11 +315,10 @@ ms:{navAbout:'Tentang kami',navProg:'Program',navDay:'Sehari bersama kami',navCa
   ['K2','Umur 5',['Membaca dan menulis ayat mudah','Matematik, sains dan projek','Yakin berkongsi dan membentang']],
   ['K3','Umur 6',['Persediaan membaca, menulis dan matematik','Tabiat baik untuk belajar berdikari','Bersedia dan yakin ke Tahun 1']]],
  opts:['Separuh hari','Sehari penuh'],
- aftKicker:'Pusat jagaan selepas sekolah',aftTitle:'Tahun 1 hingga 6',aftLead:'Tempat yang selamat dan penyayang selepas waktu sekolah, di mana kerja rumah disiapkan dan anak dijaga sehingga ibu bapa tiba.',
- aft:['Ambil dari sekolah','Makan tengah hari dan rehat','Bimbingan kerja rumah','Ulang kaji dan persediaan peperiksaan','Dijaga sehingga waktu pulang'],
- sched:[['7:30','Ketibaan dan main bebas'],['8:30','Bulatan pagi dan nyanyian'],['9:00','Bahasa dan literasi'],['10:00','Snek sihat'],['10:30','Permainan luar'],['11:15','Matematik, seni atau muzik'],['12:00','Makan tengah hari'],['12:45','Tidur dan masa tenang'],['15:00','Minum petang dan bercerita'],['15:30','Kelab aktiviti dan bermain'],['17:00','Pulang ke rumah']],
+ aftKicker:'Pusat jagaan selepas sekolah',aftTitle:'Tahun 1 hingga 6',aftLead:'Tempat yang selamat dan penyayang selepas waktu sekolah. Tutor kami ialah guru sekolah rendah, jadi anak mendapat bimbingan sebenar untuk setiap subjek.',
+ aft:['Tuisyen semua subjek','Diajar oleh guru sekolah rendah','Makan tengah hari dan rehat','Ulang kaji dan persediaan peperiksaan','Pengangkutan van boleh diatur'],
  gal:['Bilik darjah','Sudut bacaan','Kawasan permainan','Seni dan kraf','Ruang makan','Bilik tidur']},
-zh:{navAbout:'关于我们',navProg:'课程',navDay:'一天的生活',navCampus:'校园环境',navContact:'联系我们',
+zh:{navAbout:'关于我们',navProg:'课程',navCampus:'校园环境',navContact:'联系我们',
  heroKicker:'槟城幼儿园',heroTitle:'让<span>小小心灵</span>温暖成长的家',
  heroLead:'在温爱幼儿园，老师叫得出每个孩子的名字，用耐心陪伴他们，鼓励他们在游戏中学习——用英文、马来文和华文。',
  ctaVisit:'预约参观学校',ctaProg:'了解我们的课程',fact1:'幼儿园 3–6 岁',fact2:'安亲班 一至六年级',fact3:'三语教学',
@@ -349,7 +326,6 @@ zh:{navAbout:'关于我们',navProg:'课程',navDay:'一天的生活',navCampus:
  aboutLead:'"温爱"代表温暖的爱。这是我们照顾每个孩子的方式，也是孩子在这里学习的起点。',
  sampleNote:'示范文字——之后会换成温爱幼儿园的真实资料。',
  progKicker:'课程',progTitle:'每个阶段，都有适合的班级',progLead:'幼儿园各班级依照国家学前教育课程标准，通过故事、儿歌、动手活动和户外游戏来教学。',
- dayKicker:'一天的生活',dayTitle:'规律作息，快乐每一天',dayLead:'孩子知道接下来要做什么，就会觉得安心。这是全日班典型的一天。',
  campusKicker:'校园环境',campusTitle:'明亮、安全的探索空间',campusLead:'课室和游乐区的照片即将上传。',
  contactKicker:'联系我们',contactTitle:'期待与您见面',lAddr:'地址',lPhone:'电话',lEmail:'电邮',lHours:'上课时间',tbc:'待补充',
  visitTitle:'欢迎来参观',visitLead:'选幼儿园，最好的方法就是亲自来看看。WhatsApp 我们预约参观时间，欢迎带孩子一起来玩。',
@@ -362,9 +338,8 @@ zh:{navAbout:'关于我们',navProg:'课程',navDay:'一天的生活',navCampus:
   ['K2','5 岁',['读写简单句子','数学、科学和专题活动','自信地分享和表达']],
   ['K3','6 岁',['读、写、数学的入学准备','培养独立学习的好习惯','自信地升上一年级']]],
  opts:['半日班','全日班'],
- aftKicker:'安亲班',aftTitle:'一年级至六年级',aftLead:'放学后安全、温暖的去处：孩子在这里完成功课，有老师照顾，直到家长来接。',
- aft:['学校接送','午餐和休息','功课辅导','温习和考试准备','照顾到家长来接'],
- sched:[['7:30','到校、自由游戏'],['8:30','早晨圈圈时间、唱歌'],['9:00','语文与识字'],['10:00','健康点心'],['10:30','户外游戏'],['11:15','数学、美术或音乐'],['12:00','午餐'],['12:45','午睡、安静时间'],['15:00','下午茶、故事时间'],['15:30','兴趣活动、游戏'],['17:00','放学回家']],
+ aftKicker:'安亲班',aftTitle:'一年级至六年级',aftLead:'放学后安全、温暖的去处。由小学老师亲自教导，每一科都有专业的辅导。',
+ aft:['全科补习','小学老师任教','午餐和休息','温习和考试准备','可介绍校车（van）接送'],
  gal:['课室','阅读角','游乐区','美术手工','用餐区','午睡室']}
 };
 
@@ -396,7 +371,6 @@ function render(lang){
  $('#progs').innerHTML = t.progs.map((p,i) => `<div class="prog"><div class="top" style="background:${PROG_COL[i]};color:#2f2c45"><h3 style="margin:0">${esc(p[0])}</h3><span class="age" style="background:#fff">${esc(p[1])}</span></div><div class="body"><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
  $('#aft').innerHTML = t.aft.map(o => `<li>${esc(o)}</li>`).join('');
  $('#opts').innerHTML = t.opts.map(o => `<span>${esc(o)}</span>`).join('');
- $('#sched').innerHTML = t.sched.map(s => `<li><time>${esc(s[0])}</time><span>${esc(s[1])}</span></li>`).join('');
  $('#gal').innerHTML = t.gal.map((g,i) => `<div class="ph" style="background:${GAL[i][0]}"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="128" cy="26" r="12" fill="${GAL[i][1]}" opacity=".55"/><path d="M0 92 46 52l30 26 22-16 62 46v12H0Z" fill="${GAL[i][1]}" opacity=".35"/><path d="M0 104l40-24 40 22 30-14 50 24v8H0Z" fill="${GAL[i][1]}" opacity=".5"/></svg><b>${esc(g)}</b></div>`).join('');
  document.querySelectorAll('.wa-link').forEach(a => {
   a.href = waHref(lang);
