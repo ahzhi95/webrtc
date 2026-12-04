@@ -25,7 +25,7 @@ LAYOUT: hero, credentials, about + principal, programmes, after-school, campus, 
 --accent:light-dark(#5A3EA6,#c9bff0);
 /* logo accents, used sparingly */
 --logo-rose:#c76f6c;--cream:#faf2ad;--mint:#cbe2d1;--gold:#f9c713;
---bg:light-dark(#ffffff,#15112a);--ink:light-dark(#1F1B2E,#f1eefa);--muted:light-dark(#6B7280,#b9b3cf);
+--bg:light-dark(#ffffff,#15112a);--ink:light-dark(#1F1B2E,#f1eefa);--muted:light-dark(#5F5A76,#b9b3cf);
 --line:light-dark(#E8E4F6,#332a55);--card:light-dark(#ffffff,#1f1938);
 --tint-mint:light-dark(#F5F3FA,#1d1736);--tint-soft:light-dark(#ECE8F7,#261e45);--tint-blush:light-dark(#f9efed,#2a1f34);
 --deep:linear-gradient(140deg,#5A3EA6 0%,#35206F 100%)}
@@ -63,6 +63,22 @@ nav a:hover{color:var(--ink);background:var(--tint-mint)}
 .langs button{white-space:nowrap;font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--muted);min-height:38px;min-width:44px;padding:0 10px;border-radius:999px;cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--slate);color:#fff}
 
+
+@media (prefers-reduced-motion:no-preference){
+ .hero .wrap>div>*{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
+ .hero .wrap>div>:nth-child(2){animation-delay:.08s}.hero .wrap>div>:nth-child(3){animation-delay:.16s}
+ .hero .wrap>div>:nth-child(4){animation-delay:.26s}.hero .wrap>div>:nth-child(5){animation-delay:.36s}
+ .hero .arch{animation:unveil 1.4s cubic-bezier(.16,1,.3,1) .15s backwards}
+ .hero .arch img{animation:settle 1.8s cubic-bezier(.16,1,.3,1) .3s backwards}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes unveil{from{clip-path:inset(100% 0 0 0 round 999px 999px 28px 28px)}to{clip-path:inset(0 0 0 0 round 999px 999px 28px 28px)}}
+@keyframes settle{from{transform:scale(1.12);opacity:0}to{transform:none;opacity:1}}
+/* browser surfaces */
+::selection{background:#ECE8F7;color:#35206F}
+html{accent-color:var(--brand);caret-color:var(--brand);scrollbar-color:var(--brand-l) transparent}
+a{text-underline-offset:.2em}
+.cbar dd,.tabs small,.svc small{font-variant-numeric:tabular-nums}
 /* ---- interaction ---- */
 header{transition:transform .35s ease,box-shadow .3s}
 header.scrolled{box-shadow:0 8px 24px -18px rgba(53,32,111,.45)}
@@ -70,7 +86,7 @@ header.hide{transform:translateY(-100%)}
 nav a{position:relative}
 nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--brand);transform:scaleX(0);transition:transform .3s}
 nav a.on{color:var(--brand-d)}nav a.on::after{transform:scaleX(1)}
-html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
 html.js .rv.in{opacity:1;transform:none}
 html.js .cen.rv.in:hover{transform:translateY(-3px)}
 .tabs button{transition:background .25s,color .25s,border-color .25s,transform .2s}
@@ -87,7 +103,7 @@ html.js .cen.rv.in:hover{transform:translateY(-3px)}
  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none}
  .mbar .loc{border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
  .mbar .loc svg{width:19px;height:19px;color:var(--brand)}
- .mbar .go-wa{background:#25d366;color:#fff}.mbar .go-wa svg{width:22px;height:22px}
+ .mbar .go-wa{background:#25d366;color:#0b2e1c}.mbar .go-wa svg{width:22px;height:22px}
  body{padding-bottom:76px}
  .totop{right:16px;bottom:88px;width:42px;height:42px}
 }
@@ -95,7 +111,7 @@ html.js .cen.rv.in:hover{transform:translateY(-3px)}
 /* hero */
 .hero{background:var(--deep);color:#f6f2e6;padding:clamp(48px,7vw,104px) max(5vw,18px);min-height:min(calc(100vh - 76px),820px);display:flex;align-items:center;position:relative;overflow:hidden}
 .hero .wrap{width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative}
-.hero h1{color:#fff}.hero h1 em{font-style:italic;color:var(--cream)}
+.hero h1{color:#fff}.hero h1 em{font-style:normal;color:var(--cream)}
 html:lang(zh-Hans) .hero h1 em{font-style:normal}
 .hero .lead{color:#e3ddf6;max-width:34em}
 .more{display:inline-flex;align-items:center;gap:10px;margin-top:30px;color:#fff;font-weight:800;text-decoration:none;padding-bottom:6px;border-bottom:2px solid var(--cream)}
@@ -120,9 +136,9 @@ html:lang(zh-Hans) .hero h1 em{font-style:normal}
 .hero .arch{max-width:420px;justify-self:center;width:100%}
 .halo{position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 60px rgba(255,255,255,.025),0 0 0 120px rgba(255,255,255,.02)}
 /* credentials strip */
-.strip{border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}
+.strip{border-bottom:1px solid var(--line);padding:4px max(5vw,18px)}
 .strip ul{list-style:none;margin:0 auto;padding:0;max-width:1200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.strip li{padding:24px 20px;border-left:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.strip li{padding:26px 22px;border-left:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
 .strip li svg{width:26px;height:26px;flex:none;margin-top:1px}
 .strip li:first-child{border-left:0;padding-left:0}
 .strip b{display:block;font-family:Fraunces,"Noto Serif SC",serif;font-weight:500;font-size:20px;line-height:1.2;margin-bottom:4px}
@@ -159,11 +175,11 @@ html:lang(zh-Hans) .quote{font-style:normal}
 .reg svg{width:22px;height:22px;flex:none}
 .enrol{display:inline-flex;align-items:center;gap:10px;background:var(--cream);color:#3a3852;border-radius:999px;padding:8px 18px 8px 12px;font-size:15px;margin-bottom:16px}
 .enrol span{width:10px;height:10px;border-radius:50%;background:var(--logo-rose);box-shadow:0 0 0 4px rgba(199,111,108,.25)}
-@media (prefers-reduced-motion:no-preference){.enrol span{animation:pulse 2s ease-in-out infinite}}
+
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(181,89,90,0)}}
 .hl{margin-bottom:44px}
 .hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.hls>div{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.hls>div{padding:24px 0 0;border-top:1px solid color-mix(in srgb,var(--brand) 30%,var(--line))}
 .hls .n{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--tint-soft);color:var(--brand-d);margin-bottom:16px}.hls .n svg{width:24px;height:24px}
 .hls h3{font-size:22px;margin-bottom:6px}.hls p{margin:0;color:var(--muted);font-size:16px}
 .aq{grid-column:1/-1;margin:6px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-family:Fraunces,"Noto Serif SC",serif;font-size:clamp(19px,2vw,23px);font-style:italic;color:#fdf7cf!important}
@@ -200,10 +216,8 @@ html:lang(zh-Hans) .aq{font-style:normal}
 .cens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .cen{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
 .cen:hover{box-shadow:0 18px 40px -24px rgba(53,32,111,.45);transform:translateY(-2px)}
-.cen::before{content:"";height:6px;background:var(--brand)}
-.cen:nth-child(2)::before{background:var(--brand-l)}.cen:nth-child(3)::before{background:var(--brand-d)}
 .cen .top{padding:26px 28px 0;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.cen .town{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.cen .town{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .cen h3{font-size:25px;line-height:1.2;margin:0}
 .cen .no{font-family:Fraunces,serif;font-size:15px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;flex:none}
 .svc{list-style:none;margin:22px 28px 0;padding:0;display:grid;gap:10px}
@@ -227,7 +241,8 @@ footer .legal{grid-column:1/-1;font-size:13px;opacity:.75;line-height:1.6}
 .gal .cap{margin-top:12px;font-family:Fraunces,"Noto Serif SC",serif;font-size:19px}
 /* admissions */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
-.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px}
+.steps li{counter-increment:s;position:relative;padding:0 12px 0 0}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:23px;left:62px;right:-10px;height:1px;background:color-mix(in srgb,var(--brand) 35%,var(--line))}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--slate);color:#fff;font-family:Fraunces,serif;font-size:21px;margin-bottom:16px}
 .steps h3{font-size:20px;margin-bottom:6px}.steps p{font-size:16px;color:var(--muted);margin:0}
 /* faq */
@@ -255,7 +270,7 @@ footer b{font-family:Fraunces,"Noto Serif SC",serif;font-weight:500;font-size:22
 footer ul{list-style:none;margin:0;padding:0}footer li{padding:3px 0}
 footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:14px;opacity:.8}
 /* whatsapp */
-.wa{position:fixed;right:18px;bottom:18px;z-index:30;height:60px;min-width:60px;border-radius:999px;background:#25d366;color:#fff;display:flex;align-items:center;text-decoration:none;box-shadow:0 12px 28px -6px rgba(18,140,74,.55);transition:transform .2s}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;height:60px;min-width:60px;border-radius:999px;background:#25d366;color:#0b2e1c;display:flex;align-items:center;text-decoration:none;box-shadow:0 12px 28px -6px rgba(18,140,74,.55);transition:transform .2s}
 .wa:hover{transform:translateY(-2px)}
 .wa .wa-i{width:60px;height:60px;flex:none;display:grid;place-items:center}.wa svg{width:30px;height:30px}
 .wa .wa-t{max-width:0;overflow:hidden;white-space:nowrap;font-weight:800;font-size:15px;opacity:0;transition:max-width .5s cubic-bezier(.2,.8,.2,1),opacity .3s,padding .5s;padding-right:0}
@@ -273,7 +288,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
  .prog:nth-child(2){border-right:0}
  .prog:nth-child(3){padding-left:0}
  .prog:nth-child(n+3){border-top:1px solid var(--line)}
- .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.steps li::after{display:none}
  .strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}
  .strip li:nth-child(3){border-left:0;padding-left:0}
  .strip li:nth-child(n+3){border-top:1px solid var(--line)}
@@ -292,8 +307,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
  .brand small{font-size:12px;letter-spacing:.04em}.langs button{min-width:40px;padding:0 8px}
  .progs,.steps,.vals{grid-template-columns:minmax(0,1fr)}
  .prog,.prog+.prog,.prog:nth-child(3){padding:22px 0;border-right:0;border-top:1px solid var(--line)}
- .strip li,.strip li:first-child,.strip li:nth-child(3){padding:18px 12px 18px 0}
- .strip li:nth-child(even){padding-left:14px}
+ .strip li,.strip li:first-child,.strip li:nth-child(3){padding:18px 14px 18px 0}
+ .strip li:nth-child(even){padding-left:16px}
  .strip b{font-size:18px}
  .principal{grid-template-columns:minmax(0,1fr)}.principal .arch{max-width:140px}
  .gal{gap:14px}.gal .cap{font-size:16px}
@@ -351,7 +366,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 <section class="band" id="about">
  <div class="wrap about">
   <div>
-   <div class="kicker" data-t="aboutKicker">About Lovely House</div>
+   
    <h2 data-t="aboutTitle">Love first, learning always</h2>
    <p class="lead" data-t="aboutLead">Our Chinese name, 温爱, means "warm love".</p>
    <div class="vals" id="vals"></div>
@@ -371,7 +386,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 <section class="band mintb" id="programmes">
  <div class="wrap">
   <div class="head">
-   <div><div class="kicker" data-t="progKicker">Kindergarten programmes</div><h2 data-t="progTitle">A class for every stage, age 3 to 6</h2></div>
+   <div><h2 data-t="progTitle">A class for every stage, age 3 to 6</h2></div>
    <p class="lead" data-t="progLead"></p>
   </div>
   <div class="hl"><div class="kicker" data-t="hlKicker">How we teach</div><div class="hls" id="hls"></div></div>
@@ -396,7 +411,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 <section class="band blush" id="campus">
  <div class="wrap">
   <div class="head">
-   <div><div class="kicker" data-t="campusKicker">Our campus</div><h2 data-t="campusTitle">Bright, safe spaces to grow</h2></div>
+   <div><h2 data-t="campusTitle">Bright, safe spaces to grow</h2></div>
    <p class="lead" data-t="campusLead"></p>
   </div>
   <div class="gal" id="gal"></div>
@@ -406,12 +421,12 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 <section class="band" id="admissions">
  <div class="wrap">
   <div class="head">
-   <div><div class="kicker" data-t="admKicker">Admissions</div><h2 data-t="admTitle">Joining Lovely House</h2></div>
+   <div><h2 data-t="admTitle">Joining Lovely House</h2></div>
    <p class="lead" data-t="admLead"></p>
   </div>
   <ol class="steps" id="steps"></ol>
   <div class="faq">
-   <div><div class="kicker" data-t="faqKicker">FAQ</div><h3 class="faqh" data-t="faqTitle">Questions parents ask</h3></div>
+   <div><h3 class="faqh" data-t="faqTitle">Questions parents ask</h3></div>
    <div id="faqs"></div>
   </div>
  </div>
@@ -420,7 +435,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 <section class="band mintb" id="contact">
  <div class="wrap">
   <div class="head">
-   <div><div class="kicker" data-t="contactKicker">Visit us</div><h2 data-t="cenTitle">Three centres, one Lovely House family</h2></div>
+   <div><h2 data-t="cenTitle">Three centres, one Lovely House family</h2></div>
    <p class="lead" data-t="contactLead"></p>
   </div>
   <div class="cens" id="cens"></div>
@@ -448,7 +463,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
 
 <button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
 <div class="mbar"><a class="loc" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-t="mLoc">Our centres</span></a><a class="go-wa wa-link" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span data-t="waLabel">Book a school visit</span></a></div>
-<a class="wa wa-link" href="#contact" aria-label="WhatsApp"><span class="wa-i"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span class="wa-t" data-t="waLabel">Book a school visit</span><span class="dot" aria-hidden="true"></span></a>
+<a class="wa wa-link" href="#contact" aria-label="WhatsApp"><span class="wa-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span class="wa-t" data-t="waLabel">Book a school visit</span><span class="dot" aria-hidden="true"></span></a>
 
 <script>
 {
@@ -627,7 +642,7 @@ render(start);
  }, {threshold:0.35}).observe(document.getElementById('contact'));
 })();
 // ---- interaction ----
-const REV = '.band .head, #about .about > div:first-child, .principal, .hls > *, .vals > *, .tabs, .sess, .aft, .gal figure, .steps li, .faq, .cen, .cbar, .strip li';
+const REV = '.steps li, .cen';
 const rio = new IntersectionObserver(es => es.forEach(e => {
  if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); rio.unobserve(e.target); }
 }), {rootMargin:'0px 0px -8% 0px'});
